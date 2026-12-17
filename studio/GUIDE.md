@@ -13,3 +13,8 @@ Three formats. `fb.js`, `tt.js`, `yt.js` are finished examples; copy their struc
 7. Sound: adapt snd.py (it masters the voice and mixes the bed under it).
 8. Render: `python3 render.py NAME full 0 2 & python3 render.py NAME full 1 2 & wait`, concat the two with -c copy, add sound with aac, +faststart. Check frames from the finished file.
 9. Put finished files in videos/ as YYYY-MM-DD_platform_topic.mp4 (under 90 MB), add lines to topics.md, commit, push to main. Public link: https://raw.githubusercontent.com/riazah19-prog/beshmatra-videos/<commit>/videos/<file>
+
+## No borders (Facebook limits videos that look bordered)
+Artwork must fill the whole frame, edge to edge, in every scene. Never leave a black, near-black or flat plain strip along any edge, never put a landscape video inside a vertical frame, and never add a frame, blurred bars or a watermark. Night scenes use clear blues with detail (water, stars, hills) down to the last row, not near-black.
+Check every finished video at 6 or more moments: `ffmpeg -ss T -i FILE -t 1 -vf cropdetect=limit=24:round=2:reset=1 -f null -` must report the full frame size (for example crop=1080:1920:0:0). If not, fix the scene and render again.
+The first frame must already show the opening text clearly, because it becomes the cover.
