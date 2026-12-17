@@ -1,0 +1,5 @@
+node_modules/
+st/
+*.wav
+*.mp4
+*.jpg

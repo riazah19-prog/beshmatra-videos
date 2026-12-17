@@ -1,0 +1,15 @@
+# How to make a video
+Three formats. `fb.js`, `tt.js`, `yt.js` are finished examples; copy their structure, not their content.
+- Facebook: Islamic, 1080x1920, 35-85 s. Nature sound only, no musical instruments.
+- TikTok: amazing facts, 1080x1920, 35-60 s, light beat.
+- YouTube: history or how-things-work explainer, 1920x1080, 1.5-3 min, "what / why / how" structure. Own look and name.
+
+1. Topic: read topics.md and pick something new. Verify every fact with at least two reliable web sources. Drop disputed facts.
+2. Islamic content: Quran verses (check Arabic and Bangla translation on quran.com, show surah:ayah) or a hadith whose source, number and sahih grading were confirmed on a hadith site. No rulings, sectarian topics, politics, promises of reward that the source does not state, or pictures of prophets. Never have the voice recite Arabic; show it as text.
+3. Voice: Speko audio_synthesize, language bn, voice 2ba861ea-7cdc-43d1-8608-4045b5a41de5, model sonic-3.5, constraints.allowedProviders.tts ["cartesia:sonic-3.5"], speed 0.88 fb / 0.95 tt / 0.9 yt. Write numbers as Bangla words. The tool saves a wav; copy it to studio/<name>.wav. Check it with audio_transcribe (synthesis_id, language bn); re-record wrong lines.
+4. Timing: ffmpeg silencedetect=n=-38dB:d=0.16; each silence end is a phrase start. Fill CAPS with [start, text].
+5. Draw: new scene file (name starting fb, tt or yt) using lib.js. New artwork for each video: vary palette, scenes and layout. Captions large and inside the safe area. DUR = voice length + 1.5 to 2.5 s.
+6. Run setup.sh once. `python3 render.py NAME still 1 5 9 ...` and look at the stills; fix overlaps and cut-off text before the full render.
+7. Sound: adapt snd.py (it masters the voice and mixes the bed under it).
+8. Render: `python3 render.py NAME full 0 2 & python3 render.py NAME full 1 2 & wait`, concat the two with -c copy, add sound with aac, +faststart. Check frames from the finished file.
+9. Put finished files in videos/ as YYYY-MM-DD_platform_topic.mp4 (under 90 MB), add lines to topics.md, commit, push to main. Public link: https://raw.githubusercontent.com/riazah19-prog/beshmatra-videos/<commit>/videos/<file>
