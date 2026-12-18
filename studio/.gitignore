@@ -3,3 +3,6 @@ st/
 *.wav
 *.mp4
 *.jpg
+*.log
+package.json
+package-lock.json
