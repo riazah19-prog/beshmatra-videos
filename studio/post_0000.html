@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:NS;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 85%,#3f8f5a 0%,#1f5a3a 35%,#0f3424 70%,#08201a 100%);position:relative;font-family:HS;color:#fff}
+.pat{position:absolute;inset:0;opacity:.10;background-image:repeating-linear-gradient(45deg,#cfe9b0 0 2px,transparent 2px 46px),repeating-linear-gradient(-45deg,#cfe9b0 0 2px,transparent 2px 46px)}
+svg.tree{position:absolute;left:50%;transform:translateX(-50%)}
+.box{position:absolute;left:70px;right:70px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:40px;color:#0f3424;background:#d9f0a3;border-radius:40px;padding:6px 36px 2px}
+.ar{font-family:AM;direction:rtl;color:#f3e7a1;line-height:1.8;margin-top:30px}
+.line{width:220px;height:4px;background:#d9f0a3;margin:22px auto 0;border-radius:2px;opacity:.8}
+.bn{font-family:NS;line-height:1.55;margin-top:22px;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+.ref{font-family:HSB;color:#d9f0a3;margin-top:26px}
+.brand{position:absolute;font-family:BDL;font-size:54px;color:#0f3424;background:#f3e7a1;border-radius:50px;padding:10px 48px 4px;letter-spacing:1px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+</style></head><body>
+<div class="pat"></div>
+<svg class="tree" id="tree" viewBox="0 0 600 420">
+<ellipse cx="300" cy="400" rx="290" ry="26" fill="#0a2a1c" opacity=".7"/>
+<path d="M300 400 C298 330 302 280 300 200" stroke="#6b4a2b" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M300 300 C260 270 230 260 200 250" stroke="#6b4a2b" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M300 260 C340 235 370 225 405 215" stroke="#6b4a2b" stroke-width="10" fill="none" stroke-linecap="round"/>
+<g fill="#8fd16a"><circle cx="300" cy="150" r="95"/><circle cx="205" cy="215" r="70"/><circle cx="400" cy="195" r="72"/></g>
+<g fill="#b8e68a"><circle cx="275" cy="120" r="45"/><circle cx="380" cy="170" r="32"/><circle cx="190" cy="195" r="30"/></g>
+<g fill="#f3e7a1"><circle cx="330" cy="110" r="8"/><circle cx="240" cy="230" r="7"/><circle cx="420" cy="215" r="7"/><circle cx="290" cy="185" r="6"/></g>
+</svg>
+<div class="box" id="box">
+<div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar" id="ar">وَٱصْبِرْ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجْرَ ٱلْمُحْسِنِينَ</div>
+<div class="line"></div>
+<div class="bn" id="bn">তুমি ধৈর্য ধর, কারণ আল্লাহ সৎকর্মশীল লোকদের কর্মফল কখনও বিনষ্ট করেন না।</div>
+<div class="ref" id="ref">— সূরা হূদ, আয়াত ১১৫ (১১:১১৫)</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+const story=location.hash==='#story';
+const t=document.getElementById('tree'),box=document.getElementById('box'),brand=document.getElementById('brand');
+const fs=(id,v)=>document.getElementById(id).style.fontSize=v;
+if(story){
+ box.style.top='300px';fs('ar','70px');fs('bn','64px');fs('ref','46px');
+ t.style.width='640px';t.style.top='1020px';
+ brand.style.cssText+='left:50%;transform:translateX(-50%);top:1470px';
+}else{
+ box.style.top='120px';fs('ar','68px');fs('bn','64px');fs('ref','46px');
+ t.style.width='560px';t.style.bottom='0px';
+ brand.style.cssText+='right:40px;bottom:50px';
+}
+</script></body></html>
