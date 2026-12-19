@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:NS;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#1b1740 0%,#4a2a63 38%,#b5536a 66%,#f0a65a 88%,#f7c978 100%);position:relative;font-family:HS;color:#fff}
+svg.bg{position:absolute;left:0;bottom:0;width:100%}
+.sun{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff3c4 0%,#ffd27a 55%,rgba(255,200,110,0) 72%)}
+.stars i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.7}
+.card{position:absolute;left:70px;right:70px;background:rgba(20,14,48,.55);border:2px solid rgba(255,215,140,.55);border-radius:36px;padding:56px 54px;text-align:center;backdrop-filter:blur(2px)}
+.tag{display:inline-block;font-family:BD;font-size:40px;color:#2a1a40;background:#ffd27a;border-radius:40px;padding:6px 34px 2px}
+.ar{font-family:AM;direction:rtl;color:#ffe2a6;line-height:1.75;margin-top:30px}
+.bn{font-family:NS;line-height:1.55;margin-top:26px}
+.ref{font-family:HSB;color:#ffd27a;margin-top:26px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:50px;color:#2a1a40;background:#fff3d6;border-radius:50px;padding:10px 46px 4px;letter-spacing:1px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+</style></head><body>
+<div class="stars" id="stars"></div>
+<div class="sun" id="sun"></div>
+<svg class="bg" viewBox="0 0 1080 600" preserveAspectRatio="none" id="hills">
+<path d="M0 330 L160 210 L300 300 L470 170 L640 290 L800 190 L1080 320 L1080 600 L0 600Z" fill="#6b3b6e" opacity=".75"/>
+<path d="M0 420 L200 320 L380 400 L560 300 L760 410 L920 330 L1080 400 L1080 600 L0 600Z" fill="#43264f"/>
+<path d="M0 510 Q270 440 540 500 T1080 480 L1080 600 L0 600Z" fill="#26163a"/>
+</svg>
+<div class="card" id="card">
+<div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar" id="ar">يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ</div>
+<div class="bn" id="bn">হে মু’মিনগণ! ধৈর্য ও সলাতের মাধ্যমে সাহায্য প্রার্থনা কর, নিশ্চয় আল্লাহ ধৈর্যশীলদের সঙ্গে আছেন।</div>
+<div class="ref" id="ref">— সূরা আল-বাকারা, আয়াত ১৫৩ (২:১৫৩)</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+const story=location.hash==='#story';
+const s=document.getElementById('stars');
+const pts=[[90,120],[260,80],[420,160],[610,70],[790,140],[960,90],[150,300],[880,260],[520,240],[340,40],[1010,200],[60,220]];
+pts.forEach(([x,y])=>{const i=document.createElement('i');i.style.left=x+'px';i.style.top=(story?y+40:y)+'px';s.appendChild(i)});
+const sun=document.getElementById('sun'),card=document.getElementById('card'),hills=document.getElementById('hills'),brand=document.getElementById('brand');
+if(story){
+ sun.style.cssText+='width:520px;height:520px;top:1180px';
+ hills.style.height='640px';
+ card.style.top='330px';
+ document.getElementById('ar').style.fontSize='54px';
+ document.getElementById('bn').style.fontSize='64px';
+ document.getElementById('ref').style.fontSize='44px';
+ brand.style.top='1480px';
+}else{
+ sun.style.cssText+='width:440px;height:440px;top:820px';
+ hills.style.height='420px';
+ card.style.top='110px';card.style.padding='46px 50px';
+ document.getElementById('ar').style.fontSize='48px';
+ document.getElementById('bn').style.fontSize='56px';
+ document.getElementById('ref').style.fontSize='40px';
+ brand.style.bottom='60px';
+}
+</script></body></html>
