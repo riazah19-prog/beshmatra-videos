@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:NS;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#f7b267 0%,#f4845f 30%,#f6a77b 55%,#fbd7a5 80%,#fde9c9 100%);position:relative;font-family:HS;color:#4a1f12}
+.sun{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff6dc 0%,#ffe1a1 40%,rgba(255,210,140,0) 70%)}
+svg.du{position:absolute;left:0;bottom:0;width:100%}
+.pat{position:absolute;left:0;top:0;width:100%;height:100%;opacity:.13;background-image:radial-gradient(circle at 20px 20px,#fff 3px,transparent 4px);background-size:60px 60px}
+.card{position:absolute;left:66px;right:66px;background:rgba(255,250,240,.93);border-radius:44px;text-align:center;box-shadow:0 20px 50px rgba(90,30,10,.35);border:6px solid #b5482a}
+.tag{display:inline-block;font-family:BD;font-size:40px;color:#fff;background:#b5482a;border-radius:40px;padding:6px 34px 2px}
+.ar{font-family:AM;direction:rtl;color:#8a2f17;line-height:1.8;margin-top:28px}
+.bn{font-family:NS;line-height:1.55;margin-top:20px;color:#3d1a0f}
+.ref{font-family:HSB;color:#2f6b4f;margin-top:24px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:54px;color:#fff;background:#6b2414;border-radius:50px;padding:10px 50px 4px;letter-spacing:1px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+</style></head><body>
+<div class="pat"></div>
+<div class="sun" id="sun"></div>
+<svg class="du" id="dunes" viewBox="0 0 1080 500" preserveAspectRatio="none">
+<path d="M0 230 Q250 120 520 210 Q760 290 1080 150 V500 H0Z" fill="#e8955f"/>
+<path d="M0 320 Q300 220 640 300 Q880 350 1080 270 V500 H0Z" fill="#d0703f"/>
+<path d="M0 410 Q360 330 700 400 Q900 440 1080 380 V500 H0Z" fill="#a9512b"/>
+<g fill="#5c2615"><rect x="880" y="150" width="12" height="120" rx="5" transform="rotate(6 886 270)"/>
+<path d="M890 150 q-60 -10 -95 25 q50 -15 95 -18z M890 150 q60 -12 100 20 q-55 -12 -100 -14z M890 150 q-30 -45 -80 -45 q45 18 80 50z M890 150 q35 -45 85 -40 q-48 15 -85 45z"/></g>
+</svg>
+<div class="card" id="card">
+<div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar" id="ar">فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ</div>
+<div class="bn" id="bn">কাজেই তোমরা আমাকে স্মরণ কর, আমিও তোমাদেরকে স্মরণ করব এবং আমার শোকর করতে থাক, না-শোকরী করো না।</div>
+<div class="ref" id="ref">— সূরা আল-বাকারা, আয়াত ১৫২ (২:১৫২)</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+const story=location.hash==='#story';
+const s=document.getElementById('sun'),card=document.getElementById('card'),du=document.getElementById('dunes'),brand=document.getElementById('brand');
+const fs=(id,v)=>document.getElementById(id).style.fontSize=v;
+if(story){
+ s.style.cssText+='width:760px;height:760px;top:120px';
+ du.style.height='620px';
+ card.style.top='420px';card.style.padding='54px 46px';
+ fs('ar','62px');fs('bn','58px');fs('ref','44px');
+ brand.style.top='1480px';
+}else{
+ s.style.cssText+='width:640px;height:640px;top:-80px';
+ du.style.height='420px';
+ card.style.top='150px';card.style.padding='44px 50px';
+ fs('ar','54px');fs('bn','54px');fs('ref','40px');
+ brand.style.bottom='56px';
+}
+</script></body></html>
