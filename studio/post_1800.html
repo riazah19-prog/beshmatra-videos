@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(175deg,#1b0f3b 0%,#3a1d6e 50%,#6b2f7a 100%);position:relative;font-family:HS;color:#fff}
+svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:80px;right:80px;text-align:center}
+.tag{display:inline-block;font-family:BD;color:#2a1450;background:#ffcf5c;border-radius:50px;padding:8px 40px 2px;box-shadow:0 6px 18px rgba(255,207,92,.35)}
+.q{font-family:BD;line-height:1.35;margin-top:44px;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.4)}
+.opts{margin-top:50px;display:flex;flex-direction:column;gap:30px}
+.o{background:rgba(255,255,255,.12);border:3px solid rgba(255,207,92,.75);border-radius:28px;text-align:left;font-family:HSB;display:flex;align-items:center;gap:30px;color:#fff}
+.o b{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ffcf5c;color:#2a1450;font-family:BD;flex:none}
+.cta{font-family:HSB;color:#ffcf5c;margin-top:48px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:52px;color:#2a1450;background:#ffffff;border-radius:50px;padding:10px 48px 4px;letter-spacing:1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+</style></head><body>
+<svg class="sky" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+<g fill="#fff">
+<circle cx="90" cy="140" r="3"/><circle cx="260" cy="80" r="2"/><circle cx="420" cy="190" r="3"/><circle cx="620" cy="60" r="2"/><circle cx="980" cy="420" r="3"/>
+<circle cx="60" cy="620" r="2"/><circle cx="1010" cy="900" r="2"/><circle cx="40" cy="1200" r="3"/><circle cx="1030" cy="1350" r="2"/><circle cx="150" cy="1600" r="2"/><circle cx="930" cy="1650" r="3"/><circle cx="520" cy="1800" r="2"/>
+</g>
+<path d="M915 150 a95 95 0 1 0 75 170 a78 78 0 1 1 -75 -170z" fill="#ffcf5c" opacity=".9"/>
+<g fill="#ffcf5c" opacity=".55"><polygon points="760,120 768,140 790,140 772,152 780,172 760,160 740,172 748,152 730,140 752,140"/></g>
+<g fill="#12082a" opacity=".55">
+<path d="M0 1920 V1780 h120 v-60 q40 -60 80 0 v60 h140 v-120 q50 -90 100 0 v120 h160 v-50 q40 -60 80 0 v50 h160 v-90 q45 -70 90 0 v90 h150 v140z"/>
+</g>
+</svg>
+<div class="wrap" id="wrap">
+<div class="tag" id="tag">ইসলামিক কুইজ</div>
+<div class="q" id="q">হিজরি (ইসলামি) ক্যালেন্ডারে রমজান কততম মাস?</div>
+<div class="opts">
+<div class="o"><b>ক</b>৭ম মাস</div>
+<div class="o"><b>খ</b>৯ম মাস</div>
+<div class="o"><b>গ</b>১২তম মাস</div>
+</div>
+<div class="cta" id="cta">কমেন্টে উত্তর লিখুন 👇</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+const story=location.hash==='#story';const $=id=>document.getElementById(id);
+const os=document.querySelectorAll('.o'),bs=document.querySelectorAll('.o b');
+if(story){
+ $('wrap').style.top='300px';$('tag').style.fontSize='48px';$('q').style.fontSize='80px';$('q').style.marginTop='34px';
+ document.querySelector('.opts').style.marginTop='36px';document.querySelector('.opts').style.gap='24px';
+ os.forEach(o=>{o.style.fontSize='66px';o.style.padding='20px 40px 12px'});bs.forEach(b=>{b.style.width='92px';b.style.height='92px';b.style.fontSize='54px'});
+ $('cta').style.fontSize='52px';$('brand').style.top='1480px';
+}else{
+ $('wrap').style.top='150px';$('tag').style.fontSize='42px';$('q').style.fontSize='70px';$('q').style.marginTop='30px';
+ document.querySelector('.opts').style.marginTop='36px';document.querySelector('.opts').style.gap='24px';
+ os.forEach(o=>{o.style.fontSize='58px';o.style.padding='18px 36px 10px'});bs.forEach(b=>{b.style.width='80px';b.style.height='80px';b.style.fontSize='46px'});
+ $('cta').style.fontSize='46px';$('cta').style.marginTop='32px';$('brand').style.bottom='60px';
+}
+</script></body></html>
