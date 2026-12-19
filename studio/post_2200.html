@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(160deg,#0f2b46 0%,#1d4e6e 45%,#e07a5f 100%);position:relative;font-family:HS;color:#fff}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:80px;right:80px;text-align:center}
+.tag{display:inline-block;font-family:BD;color:#fff;background:#e07a5f;border-radius:18px;padding:8px 40px 2px;border:3px solid #fff}
+.q{font-family:BD;line-height:1.35;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.35)}
+.opts{display:flex;flex-direction:column}
+.o{background:#fffaf3;border-radius:24px;text-align:left;font-family:HSB;display:flex;align-items:center;gap:30px;color:#0f2b46;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.o b{display:inline-flex;align-items:center;justify-content:center;border-radius:18px;background:#0f2b46;color:#fff;font-family:BD;flex:none}
+.cta{font-family:HSB;color:#fff}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:54px;color:#fff;background:#0f2b46;border:3px solid #fffaf3;border-radius:50px;padding:10px 50px 4px;letter-spacing:1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+</style></head><body>
+<svg class="bg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse">
+<path d="M60 10 L75 45 L110 60 L75 75 L60 110 L45 75 L10 60 L45 45Z" fill="none" stroke="#fff" stroke-width="2" opacity=".09"/></pattern></defs>
+<rect width="1080" height="1920" fill="url(#p)"/>
+<g opacity=".18" fill="#fff"><path d="M540 1880 q-200 -80 -420 -40 v-200 q220 -40 420 40z"/><path d="M540 1880 q200 -80 420 -40 v-200 q-220 -40 -420 40z"/></g>
+<circle cx="930" cy="170" r="70" fill="#f2cc8f" opacity=".85"/>
+</svg>
+<div class="wrap" id="wrap">
+<div class="tag" id="tag">ইসলামিক কুইজ</div>
+<div class="q" id="q">আল্লাহ কোন নবীকে<br>‘যাবুর’ কিতাব দিয়েছিলেন?</div>
+<div class="opts" id="opts">
+<div class="o"><b>ক</b>হযরত দাউদ (আ.)</div>
+<div class="o"><b>খ</b>হযরত নূহ (আ.)</div>
+<div class="o"><b>গ</b>হযরত ইউনুস (আ.)</div>
+</div>
+<div class="cta" id="cta">কমেন্টে উত্তর লিখুন 👇</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+const story=location.hash==='#story';const $=id=>document.getElementById(id);
+const os=document.querySelectorAll('.o'),bs=document.querySelectorAll('.o b');
+const S=(e,o)=>Object.assign(e.style,o);
+if(story){
+ S($('wrap'),{top:'300px'});S($('tag'),{fontSize:'48px'});S($('q'),{fontSize:'78px',marginTop:'40px'});
+ S($('opts'),{marginTop:'46px',gap:'28px'});
+ os.forEach(o=>S(o,{fontSize:'62px',padding:'20px 36px 12px'}));bs.forEach(b=>S(b,{width:'90px',height:'90px',fontSize:'52px'}));
+ S($('cta'),{fontSize:'52px',marginTop:'50px'});S($('brand'),{top:'1470px'});
+}else{
+ S($('wrap'),{top:'180px'});S($('tag'),{fontSize:'42px'});S($('q'),{fontSize:'66px',marginTop:'28px'});
+ S($('opts'),{marginTop:'34px',gap:'22px'});
+ os.forEach(o=>S(o,{fontSize:'54px',padding:'16px 32px 8px'}));bs.forEach(b=>S(b,{width:'78px',height:'78px',fontSize:'44px'}));
+ S($('cta'),{fontSize:'46px',marginTop:'30px'});S($('brand'),{bottom:'56px'});
+}
+</script></body></html>
