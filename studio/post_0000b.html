@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#0b1f2a 0%,#0f3b3f 45%,#16585a 75%,#c98a3c 100%);position:relative;font-family:HSB;color:#fff}
+svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.arch{position:absolute;left:70px;right:70px;border:6px solid #e9c46a;border-radius:470px 470px 34px 34px;background:rgba(6,28,34,.55);box-shadow:0 0 0 14px rgba(233,196,106,.18),0 20px 50px rgba(0,0,0,.45)}
+.wrap{position:absolute;left:120px;right:120px;text-align:center}
+.lamp{display:block;margin:0 auto 10px}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#0b1f2a;background:#e9c46a;border-radius:40px;padding:8px 40px 0}
+.ar{font-family:AM;font-size:92px;color:#ffe3a3;direction:rtl;line-height:1.5;margin:56px 0 24px}
+.bn{font-family:NSB;font-size:76px;line-height:1.45;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.ref{font-size:52px;color:#9fe0d6;margin-top:40px}
+.line{width:260px;height:6px;border-radius:3px;background:#e9c46a;margin:36px auto 0}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:60px;color:#0f3b3f;background:#fff8e6;border:5px solid #e9c46a;border-radius:50px;padding:10px 54px 4px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.feed .ar{font-size:86px;margin:34px 0 18px}.feed .bn{font-size:72px}.feed .ref{font-size:50px;margin-top:32px}.feed .line{margin-top:30px}
+</style></head><body>
+<svg class="sky" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+ <g fill="#fff"><circle cx="90" cy="120" r="4"/><circle cx="210" cy="60" r="3"/><circle cx="350" cy="150" r="5"/><circle cx="520" cy="70" r="3"/><circle cx="700" cy="130" r="4"/><circle cx="880" cy="60" r="5"/><circle cx="1000" cy="170" r="3"/><circle cx="40" cy="300" r="3"/><circle cx="1040" cy="330" r="4"/><circle cx="30" cy="700" r="3"/><circle cx="1050" cy="760" r="3"/><circle cx="150" cy="230" r="2"/><circle cx="960" cy="250" r="2"/></g>
+ <circle cx="960" cy="110" r="44" fill="#ffe3a3"/><circle cx="982" cy="96" r="40" fill="#0b1f2a"/>
+ <path d="M0 1800 Q270 1720 540 1780 T1080 1760 L1080 1920 L0 1920Z" fill="#0f3b3f" opacity=".85"/>
+</svg>
+<div class="arch" id="ar"></div>
+<div class="wrap" id="w">
+ <svg class="lamp" id="lp" width="120" height="150" viewBox="0 0 120 150">
+  <line x1="60" y1="0" x2="60" y2="30" stroke="#e9c46a" stroke-width="4"/>
+  <path d="M40 30 H80 L95 60 L80 120 H40 L25 60 Z" fill="#ffd27a" stroke="#e9c46a" stroke-width="5" opacity=".95"/>
+  <path d="M45 60 H75 M48 90 H72" stroke="#c98a3c" stroke-width="4"/>
+  <path d="M45 120 H75 L65 140 H55Z" fill="#e9c46a"/>
+ </svg>
+ <div class="tag">আল-কুরআনের বাণী</div>
+ <div class="ar">مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ</div>
+ <div class="bn">তোমার প্রতিপালক তোমাকে কক্ষনো পরিত্যাগ করেননি, আর তিনি অসন্তুষ্টও নন।</div>
+ <div class="line"></div>
+ <div class="ref">সূরা আদ-দুহা ৯৩:৩</div>
+</div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',w=document.getElementById('w'),br=document.getElementById('br'),ar=document.getElementById('ar'),lp=document.getElementById('lp');
+if(feed){document.body.classList.add('feed');ar.style.top='50px';ar.style.bottom='150px';w.style.top='190px';br.style.bottom='45px';lp.setAttribute('width','90');lp.setAttribute('height','112')}
+else{ar.style.top='250px';ar.style.bottom='470px';w.style.top='400px';br.style.top='1470px'}
+</script></body></html>
