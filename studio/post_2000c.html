@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:NS;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#c86b98 0%,#ff9e7a 35%,#ffd27a 62%,#fff0b8 80%);position:relative;font-family:HS;color:#23402a}
+svg.bg{position:absolute;left:0;bottom:0;width:100%}
+.sun{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fffdf0 0%,#fff2b0 45%,rgba(255,242,176,0) 72%)}
+.card{position:absolute;left:70px;right:70px;background:rgba(255,252,242,.94);border-radius:40px;border-left:18px solid #3f7d3a;padding:56px 54px;text-align:center;box-shadow:0 14px 40px rgba(60,20,40,.3)}
+.tag{display:inline-block;font-family:BD;font-size:40px;color:#fff;background:#b5486f;border-radius:40px;padding:6px 34px 2px}
+.ar{font-family:AM;direction:rtl;color:#2f6a2b;line-height:1.8;margin-top:30px}
+.bn{font-family:NS;line-height:1.55;margin-top:24px;color:#23402a}
+.ref{font-family:HSB;color:#b5486f;margin-top:24px}
+.brand{position:absolute;font-family:BDL;font-size:52px;color:#fff;background:#2f5e2b;border:3px solid #ffe08a;border-radius:50px;padding:10px 46px 4px;letter-spacing:1px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+</style></head><body>
+<div class="sun" id="sun"></div>
+<svg class="bg" viewBox="0 0 1080 600" preserveAspectRatio="none" id="field">
+<path d="M0 230 Q270 170 540 215 T1080 200 L1080 600 L0 600Z" fill="#8fbf63"/>
+<path d="M0 320 Q300 260 620 310 T1080 290 L1080 600 L0 600Z" fill="#6aa34a"/>
+<path d="M0 430 Q260 380 560 420 T1080 400 L1080 600 L0 600Z" fill="#4c8a3a"/>
+<g id="flowers"></g>
+</svg>
+<div class="card" id="card">
+<div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar" id="ar">فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ</div>
+<div class="bn" id="bn">অতএব (হে জ্বিন ও মানুষ!) তোমরা তোমাদের প্রতিপালকের কোন্ কোন্ নিয়ামতকে অস্বীকার করবে?</div>
+<div class="ref" id="ref">— সূরা আর-রহমান, আয়াত ১৩ (৫৫:১৩)</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+// flowers: deterministic scatter
+const g=document.getElementById('flowers');let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+const cols=['#ffffff','#ffd84d','#ff7aa8','#c98bff','#ff9e5e'];
+let h='';
+for(let i=0;i<110;i++){const x=r()*1080,y=250+r()*340,k=0.5+(y-250)/340*1.2,c=cols[Math.floor(r()*cols.length)];
+ h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+18*k}" stroke="#2f6a2b" stroke-width="${2*k}"/>`;
+ for(let p=0;p<5;p++){const a=p*Math.PI*2/5;h+=`<circle cx="${x+Math.cos(a)*5*k}" cy="${y+Math.sin(a)*5*k}" r="${4.2*k}" fill="${c}"/>`}
+ h+=`<circle cx="${x}" cy="${y}" r="${2.6*k}" fill="#e8a317"/>`}
+g.innerHTML=h;
+const story=location.hash==='#story';
+const sun=document.getElementById('sun'),card=document.getElementById('card'),field=document.getElementById('field'),brand=document.getElementById('brand');
+if(story){
+ sun.style.cssText+='width:620px;height:620px;top:1080px';
+ field.style.height='620px';
+ card.style.top='340px';
+ document.getElementById('ar').style.fontSize='64px';
+ document.getElementById('bn').style.fontSize='66px';
+ document.getElementById('ref').style.fontSize='44px';
+ brand.style.cssText+='top:1460px;left:50%;transform:translateX(-50%)';
+}else{
+ sun.style.cssText+='width:460px;height:460px;top:800px';
+ field.style.height='420px';
+ card.style.top='110px';card.style.padding='46px 50px';
+ document.getElementById('ar').style.fontSize='60px';
+ document.getElementById('bn').style.fontSize='58px';
+ document.getElementById('ref').style.fontSize='40px';
+ brand.style.cssText+='bottom:56px;left:50%;transform:translateX(-50%)';
+}
+</script></body></html>
