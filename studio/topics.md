@@ -8,3 +8,6 @@
 - 2026-12-19 Facebook: Quran 65:3, 3:159 and 3:173, trust in Allah (tawakkul); night-to-dawn mountain valley, path lighting up, pines, flowers
 - 2026-12-19 TikTok: penicillin story (Fleming 1928 mould on a plate, Florey and Chain, Peoria cantaloupe mould, Nobel 1945)
 - 2026-12-19 YouTube: why the sky is blue (Newton prism, Rayleigh scattering, why not violet, red sunsets, Mars blue sunset 2015)
+- 2026-12-20 Facebook: Quran 2:186 and 40:60, dua (Allah is near and answers); desert oasis night to dawn, palms, lantern lighting up, shooting star
+- 2026-12-20 TikTok: microwave oven story (Percy Spencer, melted chocolate bar near magnetron, popcorn, egg, patent filed 1945, Radarange 1947 ~340 kg $5000, countertop 1967)
+- 2026-12-20 YouTube: why leap years (365 d 5 h 49 min, 24 days per century drift, Julian 46 BC, 11 min error, 1582 Oct 4 -> Oct 15, 100/400 rule, 97 per 400 years, 2100 not leap, next 2028)
