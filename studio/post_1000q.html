@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#8fd3f4 0%,#c9ecf7 40%,#fff1d6 75%,#ffd59e 100%);position:relative;font-family:HSB;color:#123a5c}
+svg.bg{position:absolute;left:0;bottom:0;width:100%}
+.wrap{position:absolute;left:75px;right:75px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:56px;color:#fff;background:#e8743b;border-radius:60px;padding:8px 46px 0;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.q{font-family:BD;font-size:88px;line-height:1.32;color:#123a5c;margin:44px 0 40px}
+.o{background:#fff;min-height:0;border:4px solid #123a5c;border-radius:26px;text-align:left;display:flex;align-items:center;gap:28px;font-size:62px;padding:20px 36px 12px;margin:24px 0;box-shadow:0 8px 0 #123a5c22}
+.o b{font-family:BD;color:#e8743b}
+.cta{font-size:54px;color:#123a5c;margin-top:36px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:58px;color:#fff;background:#123a5c;border-radius:50px;padding:10px 52px 4px;letter-spacing:1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.sun{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6c8 0%,#ffd166 60%,#ffd16600 72%)}
+.feed .q{font-size:80px;margin:28px 0 22px}.feed .o{margin:14px 0;font-size:58px;padding:16px 36px 8px}.feed .cta{margin-top:30px;font-size:50px}
+</style></head><body>
+<div class="sun" id="sun"></div>
+<svg class="bg" viewBox="0 0 1080 500" preserveAspectRatio="none" id="hills">
+<path d="M0 260 Q270 140 540 240 T1080 210 V500 H0Z" fill="#7cc6a4"/>
+<path d="M0 340 Q300 250 600 330 T1080 300 V500 H0Z" fill="#3f9b7a"/>
+<path d="M0 420 Q350 360 700 410 T1080 400 V500 H0Z" fill="#2a7a5f"/>
+</svg>
+<div class="wrap" id="w">
+ <div class="tag">ইসলামিক কুইজ</div>
+ <div class="q">পবিত্র কুরআনের<br>প্রথম সূরা কোনটি?</div>
+ <div class="o"><b>ক)</b> সূরা আন-নাস</div>
+ <div class="o"><b>খ)</b> সূরা আল-ফাতিহা</div>
+ <div class="o"><b>গ)</b> সূরা আল-বাকারা</div>
+ <div class="cta">কমেন্টে উত্তর লিখুন 👇</div>
+</div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('sun'),h=document.getElementById('hills');
+if(feed){document.body.classList.add('feed');w.style.top='120px';br.style.bottom='34px';s.style.cssText+='width:260px;height:260px;right:-40px;top:-60px';h.style.height='300px'}
+else{w.style.top='360px';br.style.top='1490px';s.style.cssText+='width:340px;height:340px;right:-60px;top:20px';h.style.height='480px'}
+</script></body></html>
