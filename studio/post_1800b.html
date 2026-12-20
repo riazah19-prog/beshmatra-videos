@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(170deg,#0b3d3a 0%,#0f5a54 45%,#e08a3c 100%);position:relative;font-family:HSB;color:#fffaf0}
+svg.moons{position:absolute;left:0;width:100%;height:120px}
+.wrap{position:absolute;left:70px;right:70px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:56px;color:#0b3d3a;background:#ffd76a;border-radius:60px;padding:8px 46px 0;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.q{font-family:BD;font-size:88px;line-height:1.32;color:#fffaf0;margin:44px 0 40px;text-shadow:0 4px 12px rgba(0,0,0,.35)}
+.grid{display:flex;gap:24px}
+.o{flex:1;background:rgba(255,250,240,.95);color:#0b3d3a;border-radius:30px;border-bottom:14px solid #ffd76a;font-size:62px;padding:28px 10px 16px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.o b{display:block;font-family:BD;color:#e08a3c;font-size:66px}
+.cta{font-size:56px;color:#fffaf0;margin-top:48px;text-shadow:0 3px 8px rgba(0,0,0,.4)}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:60px;color:#fffaf0;background:#0b3d3a;border:5px solid #ffd76a;border-radius:50px;padding:10px 52px 4px;letter-spacing:1px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.feed .q{font-size:80px;margin:28px 0 28px}.feed .cta{margin-top:34px;font-size:52px}
+</style></head><body>
+<svg class="moons" id="m" viewBox="0 0 1080 120"></svg>
+<div class="wrap" id="w">
+ <div class="tag">ইসলামিক কুইজ</div>
+ <div class="q">হিজরি (ইসলামি) বছরে<br>মোট কয়টি মাস আছে?</div>
+ <div class="grid">
+  <div class="o"><b>ক)</b>১০টি</div>
+  <div class="o"><b>খ)</b>১২টি</div>
+  <div class="o"><b>গ)</b>১৩টি</div>
+ </div>
+ <div class="cta">কমেন্টে উত্তর লিখুন 👇</div>
+</div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+// row of 8 moon phases (generic shapes)
+const m=document.getElementById('m');let s='';
+for(let i=0;i<8;i++){const cx=95+i*127,f=i/7,ox=f>0.99?400:80*(1-f);s+=`<mask id="k${i}"><rect width="1080" height="120" fill="#fff"/><circle cx="${cx+ox}" cy="52" r="40" fill="#000"/></mask><circle cx="${cx}" cy="60" r="40" fill="#ffd76a" opacity=".9" mask="url(#k${i})"/>`}
+m.innerHTML=s;
+const feed=location.hash=='#feed',w=document.getElementById('w'),br=document.getElementById('br');
+if(feed){document.body.classList.add('feed');m.style.top='40px';w.style.top='190px';br.style.bottom='50px'}
+else{m.style.top='270px';w.style.top='450px';br.style.top='1480px'}
+</script></body></html>
