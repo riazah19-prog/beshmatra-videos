@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:HS;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-700-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:NS;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#0b3c5d 0%,#1d6f8f 40%,#5fb3c4 70%,#bfe6e8 100%);position:relative;font-family:HS;color:#0b2f45}
+svg.bg{position:absolute;left:0;bottom:0;width:100%}
+.sun{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fffbe6 0%,#ffe08a 50%,rgba(255,224,138,0) 72%)}
+.card{position:absolute;left:70px;right:70px;background:rgba(255,255,255,.93);border-radius:40px;border-bottom:14px solid #f2a93b;padding:56px 54px;text-align:center;box-shadow:0 14px 40px rgba(0,30,50,.35)}
+.tag{display:inline-block;font-family:BD;font-size:40px;color:#fff;background:#0f5c7a;border-radius:40px;padding:6px 34px 2px}
+.ar{font-family:AM;direction:rtl;color:#0f5c7a;line-height:1.8;margin-top:30px}
+.bn{font-family:NS;line-height:1.55;margin-top:24px;color:#0b2f45}
+.ref{font-family:HSB;color:#c9761a;margin-top:24px}
+.brand{position:absolute;font-family:BDL;font-size:52px;color:#fff;background:#0b3c5d;border:3px solid #ffe08a;border-radius:50px;padding:10px 46px 4px;letter-spacing:1px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+</style></head><body>
+<div class="sun" id="sun"></div>
+<svg class="bg" viewBox="0 0 1080 600" preserveAspectRatio="none" id="sea">
+<path d="M0 260 Q135 225 270 260 T540 260 T810 260 T1080 260 L1080 600 L0 600Z" fill="#2f8fa8" opacity=".8"/>
+<path d="M0 350 Q135 310 270 350 T540 350 T810 350 T1080 350 L1080 600 L0 600Z" fill="#1f7590"/>
+<path d="M0 450 Q135 410 270 450 T540 450 T810 450 T1080 450 L1080 600 L0 600Z" fill="#145a73"/>
+<path d="M0 540 Q135 505 270 540 T540 540 T810 540 T1080 540 L1080 600 L0 600Z" fill="#0b3c5d"/>
+<g fill="none" stroke="#0b3c5d" stroke-width="5" stroke-linecap="round" opacity=".7">
+<path d="M760 120 q18 -16 36 0 q18 -16 36 0"/><path d="M880 80 q14 -12 28 0 q14 -12 28 0"/><path d="M190 140 q16 -14 32 0 q16 -14 32 0"/>
+</g>
+</svg>
+<div class="card" id="card">
+<div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar" id="ar">وَلَا تَهِنُوْا وَلَا تَحْزَنُوْا وَاَنْتُمُ الْاَعْلَوْنَ اِنْ كُنْتُمْ مُّؤْمِنِیْنَ</div>
+<div class="bn" id="bn">তোমরা হীনবল ও দুঃখিত হয়ো না, বস্তুতঃ তোমরাই জয়ী থাকবে যদি তোমরা মু’মিন হও।</div>
+<div class="ref" id="ref">— সূরা আলে ইমরান, আয়াত ১৩৯ (৩:১৩৯)</div>
+</div>
+<div class="brand" id="brand">Beshmatra</div>
+<script>
+const story=location.hash==='#story';
+const sun=document.getElementById('sun'),card=document.getElementById('card'),sea=document.getElementById('sea'),brand=document.getElementById('brand');
+if(story){
+ sun.style.cssText+='width:560px;height:560px;top:1160px';
+ sea.style.height='560px';
+ card.style.top='360px';
+ document.getElementById('ar').style.fontSize='48px';
+ document.getElementById('bn').style.fontSize='66px';
+ document.getElementById('ref').style.fontSize='44px';
+ brand.style.cssText+='top:1470px;left:50%;transform:translateX(-50%)';
+}else{
+ sun.style.cssText+='width:440px;height:440px;top:860px';
+ sea.style.height='380px';
+ card.style.top='100px';card.style.padding='46px 50px';
+ document.getElementById('ar').style.fontSize='50px';
+ document.getElementById('bn').style.fontSize='58px';
+ document.getElementById('ref').style.fontSize='40px';
+ brand.style.cssText+='bottom:56px;left:50%;transform:translateX(-50%)';
+}
+</script></body></html>
