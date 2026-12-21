@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#fdf3dc,#d9ecd2 60%,#a9d3b4);position:relative;font-family:HSB;color:#4a1942}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:80px;right:80px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#fff;background:#7a2a63;border-radius:50px;padding:12px 48px 2px}
+.q{font-family:BD,BDL;font-size:98px;line-height:1.4;margin:26px 0 30px}
+.o{display:flex;align-items:center;background:#fffdf6;border:5px solid #7a2a63;border-radius:70px;font-size:68px;height:136px;padding:8px 20px 0;margin:0 auto 26px;width:760px}
+.o b{font-family:BD;width:96px;height:96px;border-radius:50%;background:#e59a2f;color:#fff;font-size:58px;line-height:112px;text-align:center;margin:-8px 150px 0 0}
+.cta{font-size:58px;margin-top:36px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#fff;background:#4a1942;border:5px solid #e59a2f;border-radius:50px;padding:8px 56px 2px;white-space:nowrap}
+.feed .q{font-size:86px;margin:14px 0 18px}.feed .o{height:118px;font-size:62px;margin-bottom:18px}
+.feed .o b{width:84px;height:84px;line-height:98px;font-size:52px}.feed .cta{margin-top:22px;font-size:52px}
+</style></head><body>
+<svg class="bg" id="s" preserveAspectRatio="none"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q">পবিত্র কুরআন কোন<br>মাসে নাযিল হয়েছে?</div>
+<div class="o"><b>ক</b>রমজান</div><div class="o"><b>খ</b>মহররম</div><div class="o"><b>গ</b>শাওয়াল</div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed){document.body.classList.add('feed');w.style.top='190px';br.style.bottom='50px'}else{w.style.top='430px';br.style.top='1470px'}
+s.setAttribute('viewBox','0 0 1080 '+H);
+let g='<g fill="none" stroke="#7a2a63" stroke-width="3" opacity=".09">';
+for(let y=0,r=0;y<H+100;y+=104,r++)for(let x=(r%2)*60;x<1200;x+=120){let p='';for(let i=0;i<6;i++){const a=Math.PI/3*i;p+=(x+60*Math.sin(a))+','+(y+60*Math.cos(a))+' '}g+=`<polygon points="${p}"/>`}
+g+='</g>';
+// bunting of small lanterns along the top
+const y0=feed?0:150,f=x=>y0+20+ (feed?50:90)*(1-Math.pow((x-540)/540,2));
+let d='M0 '+f(0);for(let x=20;x<=1080;x+=20)d+=` L${x} ${f(x)}`;
+g+=`<path d="${d}" fill="none" stroke="#7a2a63" stroke-width="5"/>`;
+[90,270,450,630,810,990].forEach((x,i)=>{const c=['#e59a2f','#2f8f83','#c94f6d'][i%3],k=feed?.75:1.15;
+g+=`<g transform="translate(${x} ${f(x)}) scale(${k})"><path d="M0 0V18" stroke="#7a2a63" stroke-width="5"/><path d="M-18 32Q0 4 18 32Z" fill="#7a2a63"/><path d="M-20 32H20L28 62L20 96H-20L-28 62Z" fill="${c}"/><path d="M0 42L12 64L0 88L-12 64Z" fill="#fff3c4"/><rect x="-20" y="96" width="40" height="8" rx="3" fill="#7a2a63"/></g>`});
+// hills
+g+=`<path d="M0 ${H-210}Q270 ${H-330} 560 ${H-200}T1080 ${H-240}V${H}H0Z" fill="#6fb08a"/><path d="M0 ${H-110}Q330 ${H-220} 700 ${H-100}T1080 ${H-130}V${H}H0Z" fill="#3f8a6b"/>`;
+s.innerHTML=g;
+</script></body></html>
