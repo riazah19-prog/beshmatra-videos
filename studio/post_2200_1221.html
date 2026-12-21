@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#cdeedd,#fdf3d0 45%,#fbd9a0 75%);position:relative;font-family:HSB,HSL;color:#12403a}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:50px;right:50px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#fff;background:#0f6b5c;border-radius:0 40px 0 40px;padding:16px 50px 4px}
+.q{font-family:BD,BDL,HSL;font-size:92px;white-space:nowrap;line-height:1.35;margin:30px 0 34px}
+.o{display:flex;align-items:center;gap:36px;background:#fff;border:5px solid #0f6b5c;border-radius:80px;font-size:70px;height:140px;width:720px;margin:0 auto 22px;padding-left:18px}
+.o b{font-family:BD;color:#fff;background:#e0752d;border-radius:50%;width:100px;height:100px;line-height:120px;font-size:58px}
+.o span{padding-top:12px}
+.cta{font-size:58px;margin-top:34px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#b8401f;border:5px solid #fff;border-radius:50px;padding:8px 56px 2px;white-space:nowrap}
+.feed .q{font-size:84px;margin:16px 0 22px}.feed .o{height:120px;font-size:62px;margin-bottom:16px}.feed .o b{width:84px;height:84px;line-height:101px;font-size:50px}
+.feed .cta{margin-top:22px;font-size:52px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q">মহানবী (সা.) মক্কা থেকে<br>কোন শহরে হিজরত<br>করেছিলেন?</div>
+<div class="o"><b>ক</b><span>মদিনা</span></div><div class="o"><b>খ</b><span>জেরুজালেম</span></div><div class="o"><b>গ</b><span>দামেস্ক</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed){document.body.classList.add('feed');w.style.top='70px';br.style.bottom='44px'}else{w.style.top='290px';br.style.top='1470px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+const sy=feed?120:170;
+g+=`<circle cx="930" cy="${sy}" r="150" fill="#fff" opacity=".35"/><circle cx="930" cy="${sy}" r="85" fill="#ffc64d"/>`;
+const y=H-(feed?230:430);
+g+=`<path d="M0 ${y}Q260 ${y-130} 560 ${y}T1080 ${y-40}V${H}H0Z" fill="#efb765"/><path d="M0 ${y+110}Q330 ${y+10} 640 ${y+100}T1080 ${y+60}V${H}H0Z" fill="#dd9747"/>`;
+// winding road with dashes
+if(!feed)g+=`<path d="M430 ${H}C420 ${y+170} 860 ${y+160} 700 ${y+60}T600 ${y+22}" fill="none" stroke="#fbe6b8" stroke-width="34" />`;
+const palm=(x,b,k)=>{let t=`<g transform="translate(${x} ${b}) scale(${k})"><path d="M-9 0Q-2 -130 14 -240L28 -238Q14 -120 14 0Z" fill="#7a4a24"/>`;
+for(const a of [-165,-130,-95,-60,-25,10,-200])t+=`<path transform="translate(20 -240) rotate(${a})" d="M0 0Q70 -46 140 10Q70 -8 0 0Z" fill="#17755f"/>`;
+return t+`<circle cx="12" cy="-226" r="11" fill="#b8401f"/><circle cx="32" cy="-224" r="11" fill="#b8401f"/></g>`};
+if(feed)g+=palm(95,H-60,1)+palm(190,H-20,.7)+palm(985,H-30,1.05);
+else g+=palm(80,H-110,1.15)+palm(230,H-60,.9)+palm(990,H-100,1.2)+palm(830,H-50,.95);
+s.innerHTML=g;
+</script></body></html>
