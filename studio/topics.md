@@ -11,3 +11,6 @@
 - 2026-12-20 Facebook: Quran 2:186 and 40:60, dua (Allah is near and answers); desert oasis night to dawn, palms, lantern lighting up, shooting star | FB video 1050797148076351, post 122127117626000978_122390085590000967, 13:30 UTC
 - 2026-12-20 TikTok: microwave oven story (Percy Spencer, melted chocolate bar near magnetron, popcorn, egg, patent filed 1945, Radarange 1947 ~340 kg $5000, countertop 1967) | Metricool 476774714, 19:30 Dhaka
 - 2026-12-20 YouTube: why leap years (365 d 5 h 49 min, 24 days per century drift, Julian 46 BC, 11 min error, 1582 Oct 4 -> Oct 15, 100/400 rule, 97 per 400 years, 2100 not leap, next 2028) | YouTube PRTAVs0iCBc, publish 13:30 UTC, custom thumbnail set
+- 2026-12-21 Facebook: Quran 16:18 and 14:7, gratitude for blessings (shukr); village river sunrise, sail boat, paddy field, tree that blossoms
+- 2026-12-21 TikTok: Sahih al-Bukhari 6009 / 2363, the man who gave water to a thirsty dog; mercy to animals; desert, well, leather sock, rooftop bowl with birds and cat
+- 2026-12-21 YouTube: how a compass works and why it points north (magnet needle, liquid iron outer core ~2,900 km down, south magnetic pole near geographic north, lodestone, Shen Kuo 1088, Europe late 12th c., Gilbert 1600, pole drifting to Siberia ~35 km/yr)
