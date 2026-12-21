@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(#0d2b33,#15505a 45%,#3d8a86 72%,#e9b98a);position:relative;font-family:HSB;color:#fff}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.w{position:absolute;left:50px;right:50px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:48px;color:#0d2b33;background:#ffb26b;border-radius:14px;padding:12px 40px 2px}
+.ar{font-family:AM;direction:rtl;font-size:80px;line-height:1.7;color:#ffd9a8;margin:22px 0 10px;white-space:nowrap}
+.p{font-size:56px;line-height:1.4;color:#d5f0ec}
+.q{font-family:BD;font-size:104px;line-height:1.28;margin-top:12px;white-space:nowrap;text-shadow:0 4px 14px #0d2b3399}
+.ref{font-family:HSB,BDL;font-size:46px;color:#ffd9a8;margin-top:8px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#0d2b33;background:#ffb26b;border:5px solid #fff;border-radius:22px;padding:8px 52px 2px;white-space:nowrap}
+.f .ar{margin:24px 0 0}.f .q{font-size:98px}
+</style></head><body><svg id="s"></svg>
+<div class="w" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ</div>
+<div class="p">আর তোমাদের রব বলেছেন,</div>
+<div class="q">‘তোমরা আমাকে ডাক,<br>আমি তোমাদের<br>ডাকে সাড়া দেব।’</div>
+<div class="ref">সূরা গাফির ৪০:৬০ (অংশ)</div></div>
+<div class="brand" id="b">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,s=document.getElementById('s');
+if(feed)document.body.className='f';
+document.getElementById('w').style.top=(feed?40:280)+'px';document.getElementById('b').style.top=(feed?1215:1480)+'px';
+s.setAttribute('viewBox','0 0 1080 '+H);
+let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+const hz=feed?1060:1330,k=feed?.75:1,lx=890,ly=hz+(feed?45:85);
+let g=`<defs><linearGradient id="bm" x1="1" x2="0"><stop offset="0" stop-color="#ffe7b8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7b8" stop-opacity="0"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#fff3d0"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient><linearGradient id="sea" x2="0" y2="1"><stop offset="0" stop-color="#1f6a70"/><stop offset="1" stop-color="#0a2229"/></linearGradient></defs>`;
+for(let i=0;i<70;i++){const x=R()*1080,y=R()*hz*.6;if(y>(feed?30:255)&&x>50&&x<1030)continue;g+=`<circle cx="${x}" cy="${y}" r="${1+R()*2.6}" fill="#fff" opacity="${.3+R()*.5}"/>`}
+g+=`<rect y="${hz}" width="1080" height="${H-hz}" fill="url(#sea)"/>`;
+for(let i=0;i<60;i++){const y=hz+12+R()*(H-hz),w=40+R()*130;g+=`<rect x="${R()*1080-40}" y="${y}" width="${w}" height="4" rx="2" fill="#bfe9df" opacity="${.08+R()*.22}"/>`}
+const tp=ly-300*k;
+g+=`<path d="M${lx} ${tp}L-20 ${tp+0*k}V${tp+180*k}Z" fill="url(#bm)"/>`;
+g+=`<ellipse cx="${lx+30}" cy="${ly+50}" rx="${300*k}" ry="${75*k}" fill="#0a2229"/>`;
+g+=`<g transform="translate(${lx} ${ly}) scale(${k})"><path d="M-48 0L-30 -260H30L48 0Z" fill="#fff6e8"/><path d="M-43.500 -65L-38.600 -135H38.600L43.500 -65Z M-34 -200L-30 -260H30L34 -200Z" fill="#d4553f"/><rect x="-42" y="-274" width="84" height="16" rx="4" fill="#0a2229"/><rect x="-22" y="-324" width="44" height="50" fill="#ffe9b0"/><path d="M-32 -324L0 -362L32 -324Z" fill="#d4553f"/><circle cy="-300" r="90" fill="url(#gl)" opacity=".8"/><path d="M-14 0V-34A14 14 0 0 1 14 -34V0Z" fill="#0a2229"/></g>`;
+// small boat
+g+=`<g transform="translate(200 ${hz+70*k}) scale(${k})"><path d="M-70 0H70L48 34H-48Z" fill="#7b3426"/><path d="M4 -8V-120L60 -8Z" fill="#fff6e8"/><path d="M-6 -8V-100L-48 -8Z" fill="#ffd9a8"/></g>`;
+s.innerHTML=g;
+</script></body></html>
