@@ -8,3 +8,8 @@
 - 2026-12-20 | Bangladesh Bank dissolves Padma Bank board, appoints administrator | পদ্মা ব্যাংকের পর্ষদ ভেঙে প্রশাসক বসাল বাংলাদেশ ব্যাংক | The Daily Star, TBS | scheduled 19:00 BD
 - 2026-12-20 | One year since attacks on Prothom Alo & Daily Star; 40 arrested all on bail, no conviction | প্রথম আলো-ডেইলি স্টারে হামলা: এক বছরেও কারও সাজা হয়নি | The Daily Star, Prothom Alo, IANS | scheduled 21:30 BD
   - 2026-12-20 FB post ids: 122156433663160894 (10:00), 122156433711160894 (13:00), 122156433765160894 (16:00), 122156433813160894 (19:00), 122156433879160894 (21:30)
+- 2026-12-21 | Banks limit digital services over cyberattack alerts | সাইবার হামলার শঙ্কায় কয়েক ব্যাংকের সেবা সীমিত | The Daily Star, Dhaka Tribune, bdnews24 | scheduled 10:00 BD
+- 2026-12-21 | CEC: no plan to cancel whole UP election, first phase 21 Jan | পুরো ইউপি ভোট বাতিলের পরিকল্পনা নেই: সিইসি | Dhaka Tribune, TBS, The Daily Star, BSS | scheduled 13:00 BD
+- 2026-12-21 | Medical admission test results, 43,607 pass (47%) | মেডিকেল ভর্তি পরীক্ষায় পাস ৪৩ হাজার ৬০৭ জন | bdnews24, Dhaka Tribune | scheduled 16:00 BD
+- 2026-12-21 | e-Parliament project, launch 26 Mar 2027, paperless by 2030 | কাগজ ছাড়াই চলবে সংসদ, লক্ষ্য ২০৩০ সাল | TBS, BSS | scheduled 19:00 BD
+- 2026-12-21 | 9,176 women village police for 4,588 unions | ইউনিয়ন পরিষদে আসছেন ৯,১৭৬ নারী গ্রাম পুলিশ | BSS, Kaler Kantho, Kalbela | scheduled 21:30 BD
