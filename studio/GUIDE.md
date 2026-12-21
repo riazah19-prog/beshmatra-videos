@@ -1,7 +1,7 @@
 # How to make a video
 Three formats. `fb.js`, `tt.js`, `yt.js` are finished examples; copy their structure, not their content.
 - Facebook: Islamic, 1080x1920, 35-85 s. Nature sound only, no musical instruments.
-- TikTok: amazing facts, 1080x1920, 35-60 s, light beat.
+- TikTok: Islamic shorts (sahih hadith, Quran verse, dua, good manners), 1080x1920, 63-90 s. Nature sound only, no beat. (Changed from amazing facts on 2026-12-21 at Riaz's request.)
 - YouTube: history or how-things-work explainer, 1920x1080, 1.5-3 min, "what / why / how" structure. Own look and name.
 
 1. Topic: read topics.md and pick something new. Verify every fact with at least two reliable web sources. Drop disputed facts.
