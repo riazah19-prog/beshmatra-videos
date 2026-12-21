@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 42%,#ffe08a,#f7b733 60%,#ee8f2b);position:relative;font-family:HSB;color:#4b1d12}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.w{position:absolute;left:90px;right:90px;text-align:center;transform:translateY(-50%)}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#fff;background:#b8371f;border-radius:16px;padding:12px 42px 2px}
+.ar{font-family:AM;direction:rtl;font-size:76px;line-height:1.75;color:#1f6b4a;margin:36px 0 20px;white-space:nowrap}
+.q{font-family:BD;font-size:88px;line-height:1.36}
+.ref{font-family:HSB,BDL;font-size:46px;color:#b8371f;margin-top:22px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#1f6b4a;border:5px solid #fff6dc;border-radius:50px;padding:8px 58px 2px;white-space:nowrap}
+</style></head><body><svg id="s"></svg>
+<div class="w" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا</div>
+<div class="q">আল্লাহ কোন ব্যক্তিকে<br>তার সামর্থ্যের বাইরে<br>দায়িত্ব দেন না।</div>
+<div class="ref">সূরা আল-বাকারা ২:২৮৬ (অংশ)</div></div>
+<div class="brand" id="b">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,cy=feed?590:860,s=document.getElementById('s');
+document.getElementById('w').style.top=cy+'px';document.getElementById('b').style.top=(feed?1170:1460)+'px';
+s.setAttribute('viewBox','0 0 1080 '+H);
+const ring=(r,a,o)=>{let p='';for(let i=0;i<=720;i++){const t=i*Math.PI/360,q=r+a*Math.abs(Math.sin(8*t));p+=(i?'L':'M')+(540+q*Math.cos(t)).toFixed(1)+' '+(cy+q*Math.sin(t)).toFixed(1)}return `<path d="${p}Z" ${o}/>`};
+let g='<g stroke="#fff" stroke-width="5" opacity=".22">';
+for(let i=0;i<48;i++){const t=i*Math.PI/24;g+=`<path d="M${540+560*Math.cos(t)} ${cy+560*Math.sin(t)}L${540+1400*Math.cos(t)} ${cy+1400*Math.sin(t)}"/>`}g+='</g>';
+function branch(x,y,rot,k,c1,c2){let b=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0 0Q30 -220 0 -460" stroke="${c1}" stroke-width="9" fill="none"/>`;
+ for(let i=0;i<7;i++){const yy=-50-i*62,l=1-i*.07;for(const d of[-1,1])b+=`<g transform="translate(14 ${yy}) rotate(${d*52}) scale(${l})"><path d="M0 0C-42 -50 -34 -120 0 -165C34 -120 42 -50 0 0Z" fill="${d>0?c1:c2}"/><path d="M0 -8V-140" stroke="#fff6dc" stroke-width="3" opacity=".5"/></g>`}
+ return b+`<path d="M0 -440C-30 -490 -20 -540 0 -570C20 -540 30 -490 0 -440Z" fill="${c1}"/></g>`}
+const k=feed?.8:1.15;
+g+=branch(-20,H+20,28,k,'#1f6b4a','#3d9160')+branch(1100,H+20,-28,k,'#1f6b4a','#3d9160')+branch(-20,H+40,62,k*.7,'#b8371f','#d9592f')+branch(1100,H+40,-62,k*.7,'#b8371f','#d9592f');
+g+=branch(-20,-20,140,k*.8,'#1f6b4a','#3d9160')+branch(1100,-20,-140,k*.8,'#1f6b4a','#3d9160');
+g+=ring(488,26,'fill="#b8371f"')+ring(472,26,'fill="#fff6dc"')+ring(450,24,'fill="none" stroke="#f0a92e" stroke-width="5"');
+s.innerHTML=g;
+</script></body></html>
