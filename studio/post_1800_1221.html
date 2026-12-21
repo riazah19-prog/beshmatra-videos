@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#2b2348,#6b3358 42%,#c9644f 72%,#f0a860);position:relative;font-family:HSB,HSL;color:#fff}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:40px;right:40px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#ffe2ad;border:4px solid #ffcf82;border-radius:12px;padding:12px 44px 2px}
+.q{font-family:BD,BDL,HSL;font-size:84px;white-space:nowrap;line-height:1.4;margin:26px 0 30px;text-shadow:0 4px 14px #2b2348}
+.o{display:flex;align-items:center;justify-content:center;gap:34px;background:linear-gradient(180deg,#f8e3bd,#e6c48c);color:#4a2238;border-radius:12px;font-size:68px;height:138px;margin:0 auto 14px;box-shadow:0 8px 0 #9c6a3e}
+.o b{font-family:BD;color:#fff;background:#8a2f4d;border-radius:10px;width:92px;height:92px;line-height:112px;font-size:58px}
+.o span{padding-top:12px}
+.cta{font-size:58px;margin-top:40px;text-shadow:0 3px 10px #4a2238}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#ffe2ad;background:#3a1f45;border:5px solid #ffcf82;border-radius:18px;padding:8px 56px 2px;white-space:nowrap}
+.feed .q{font-size:80px;margin:14px 0 20px}.feed .o{height:118px;font-size:62px}.feed .o b{width:80px;height:80px;line-height:98px;font-size:50px}
+.feed .cta{margin-top:30px;font-size:52px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q">কোন নবী পুত্র<br>ইসমাঈল (আ.)-কে নিয়ে<br>কাবাঘরের ভিত্তি তুলেছিলেন?</div>
+<div class="o" style="width:800px"><b>ক</b><span>হযরত নূহ (আ.)</span></div><div class="o" style="width:870px"><b>খ</b><span>হযরত ইবরাহীম (আ.)</span></div><div class="o" style="width:940px"><b>গ</b><span>হযরত মূসা (আ.)</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed){document.body.classList.add('feed');w.style.top='80px';br.style.bottom='46px'}else{w.style.top='300px';br.style.top='1470px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+for(let i=0;i<60;i++){const x=(i*397+50)%1080,y=((i*i*37+i*91)%997)/997*(feed?70:285);g+=`<circle cx="${x}" cy="${y}" r="${1.5+i%4}" fill="#ffe9c4" opacity="${.35+(i%5)*.12}"/>`}
+const by=H-(feed?210:400);
+g+=`<path d="M0 ${by-60}L160 ${by-190}L300 ${by-90}L470 ${by-230}L660 ${by-80}L850 ${by-210}L1080 ${by-70}V${H}H0Z" fill="#8a3f55" opacity=".55"/><path d="M0 ${by}L220 ${by-90}L420 ${by-10}L640 ${by-110}L860 ${by-10}L1080 ${by-80}V${H}H0Z" fill="#5f2c4d" opacity=".75"/>`;
+const bh=feed?62:80,rows=feed?3:4,bw=190,cs=['#d9ab70','#cc9a5e','#e3ba82','#c18f57'];
+for(let r=0;r<rows;r++)for(let i=-1;i<7;i++){const x=i*bw+(r%2?bw/2:0),y=H-(r+1)*bh;if(r==rows-1&&(i>0&&i<5))continue;
+g+=`<rect x="${x+4}" y="${y+4}" width="${bw-8}" height="${bh-8}" rx="9" fill="${cs[(i+r*3+8)%4]}"/><rect x="${x+4}" y="${y+4}" width="${bw-8}" height="9" rx="4" fill="#fff" opacity=".25"/>`}
+s.innerHTML=g;
+
+</script></body></html>
