@@ -13,3 +13,4 @@
 - 2026-12-21 | Medical admission test results, 43,607 pass (47%) | মেডিকেল ভর্তি পরীক্ষায় পাস ৪৩ হাজার ৬০৭ জন | bdnews24, Dhaka Tribune | scheduled 16:00 BD
 - 2026-12-21 | e-Parliament project, launch 26 Mar 2027, paperless by 2030 | কাগজ ছাড়াই চলবে সংসদ, লক্ষ্য ২০৩০ সাল | TBS, BSS | scheduled 19:00 BD
 - 2026-12-21 | 9,176 women village police for 4,588 unions | ইউনিয়ন পরিষদে আসছেন ৯,১৭৬ নারী গ্রাম পুলিশ | BSS, Kaler Kantho, Kalbela | scheduled 21:30 BD
+  - 2026-12-21 FB photo ids: 122156541717160894 (10:00), 122156541765160894 (13:00), 122156541819160894 (16:00), 122156541867160894 (19:00), 122156541915160894 (21:30)
