@@ -14,3 +14,8 @@
 - 2026-12-21 | e-Parliament project, launch 26 Mar 2027, paperless by 2030 | কাগজ ছাড়াই চলবে সংসদ, লক্ষ্য ২০৩০ সাল | TBS, BSS | scheduled 19:00 BD
 - 2026-12-21 | 9,176 women village police for 4,588 unions | ইউনিয়ন পরিষদে আসছেন ৯,১৭৬ নারী গ্রাম পুলিশ | BSS, Kaler Kantho, Kalbela | scheduled 21:30 BD
   - 2026-12-21 FB photo ids: 122156541717160894 (10:00), 122156541765160894 (13:00), 122156541819160894 (16:00), 122156541867160894 (19:00), 122156541915160894 (21:30)
+- 2026-12-22 | Monorail planned on 18 Dhaka routes, 3 prioritised (MR-9, MR-18, MR-6) | ঢাকায় ১৮ রুটে মনোরেলের পরিকল্পনা, আগে ৩টি | The Daily Star, TBS | scheduled 10:00 BD
+- 2026-12-22 | Cabinet: consult foreign ministry before diplomatic remarks (except PM, FM) | কূটনৈতিক বিষয়ে কথা বলার আগে পররাষ্ট্রের পরামর্শ | The Daily Star, bdnews24, PTI | scheduled 13:00 BD
+- 2026-12-22 | Army officers in BGB get magistracy powers, 20 Dec 2026-19 Jun 2027 | বিজিবির সেনা কর্মকর্তারা পেলেন ম্যাজিস্ট্রেসি ক্ষমতা | Reuters, TBS, Prothom Alo | scheduled 16:00 BD
+- 2026-12-22 | Shama Obaed: Dhaka, Delhi working on conducive environment for PM's visit, no date | প্রধানমন্ত্রীর দিল্লি সফর: অনুকূল পরিবেশ তৈরিতে কাজ | The Daily Star, PTI | scheduled 19:00 BD
+- 2026-12-22 | IGP: police ready for Christmas & New Year's Eve security | বড়দিন ও থার্টি ফার্স্টে নিরাপত্তায় প্রস্তুত পুলিশ | Dhaka Tribune, TBS, The Daily Star | scheduled 21:30 BD
