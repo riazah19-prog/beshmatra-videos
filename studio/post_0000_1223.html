@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#5b4a8a 0%,#b06a9a 40%,#f4a57a 75%,#f7c98b 100%);position:relative;font-family:HSB}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:70px;right:70px;text-align:center;background:#fff8ec;border:6px solid #1f7a7a;border-radius:40px;padding:44px 40px 46px;box-shadow:0 18px 40px rgba(40,20,60,.35)}
+.tag{display:inline-block;font-family:BD;font-size:48px;color:#fff;background:#1f7a7a;border-radius:40px;padding:10px 44px 0}
+.ar{font-family:AM;font-size:84px;line-height:1.6;color:#1f7a7a;margin-top:40px;direction:rtl}
+.q{font-family:NSB;font-size:70px;line-height:1.5;margin-top:10px;color:#3a2350}
+.q b{color:#d4553a}
+.ref{display:inline-block;font-family:HSB;font-size:46px;color:#3a2350;margin-top:28px;border-top:4px solid #f0a050;padding-top:14px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff8ec;background:#1f7a7a;border:5px solid #fff8ec;border-radius:50px;padding:8px 58px 2px;white-space:nowrap}
+</style></head><body><svg id="s"></svg>
+<div class="card" id="c"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌۭ</div>
+<div class="q">মু’মিনরা পরস্পর <b>ভাই ভাই</b>,<br>কাজেই তোমাদের ভাইদের<br>মধ্যে শান্তি-সমঝোতা<br>স্থাপন কর</div>
+<div class="ref">সূরা আল-হুজুরাত ৪৯:১০ (অংশ)</div></div>
+<div class="brand" id="b">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,s=document.getElementById('s');
+document.getElementById('c').style.top=(feed?60:300)+'px';
+document.getElementById('b').style.top=(feed?1228:1470)+'px';
+s.setAttribute('viewBox','0 0 1080 '+H);
+let g='';
+for(let i=0;i<40;i++){const x=(i*197)%1080,y=(i*131)%(H*0.35);g+=`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff" opacity="${.3+(i%4)*.12}"/>`}
+g+=`<path d="M940 ${feed?60:150} a70 70 0 1 0 50 120 a56 56 0 1 1 -50 -120z" fill="#ffe7a0"/>`;
+const base=H;
+g+=`<path d="M0 ${base-260} Q270 ${base-340} 540 ${base-280} T1080 ${base-300} L1080 ${base} L0 ${base}Z" fill="#6b4f7a" opacity=".55"/>`;
+g+=`<path d="M0 ${base-170} Q300 ${base-230} 600 ${base-180} T1080 ${base-190} L1080 ${base} L0 ${base}Z" fill="#3e6b5a"/>`;
+// village houses
+const hs=[[60,150,1],[230,120,0],[390,170,1],[560,130,0],[720,160,1],[890,125,0]];
+const cols=['#e8d3b0','#f2c48d','#e6b8a2','#d9c7e6','#f0d9a8','#cfe3d0'];
+const roof=['#a0473a','#7a4a8a','#2f7f7a','#b0563a','#5a6fa0','#9a5a3a'];
+const yb=base-185;let pts=[];
+hs.forEach(([x,w,t],i)=>{const h=110+ (i%3)*25,y=yb-h+((i*37)%30);
+ g+=`<rect x="${x}" y="${y}" width="${w}" height="${h+40}" fill="${cols[i]}"/>`;
+ g+=`<path d="M${x-14} ${y} L${x+w/2} ${y-70} L${x+w+14} ${y}Z" fill="${roof[i]}"/>`;
+ g+=`<rect x="${x+w/2-22}" y="${y+40}" width="44" height="50" rx="6" fill="#ffd36b"/>`;
+ pts.push([x+w/2,y-70]);});
+// string of lights linking roofs
+for(let i=0;i<pts.length-1;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],mx=(x1+x2)/2,my=Math.max(y1,y2)+50;
+ g+=`<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#3a2350" stroke-width="3" fill="none"/>`;
+ for(let k=1;k<6;k++){const t=k/6,bx=(1-t)*(1-t)*x1+2*(1-t)*t*mx+t*t*x2,by=(1-t)*(1-t)*y1+2*(1-t)*t*my+t*t*y2;
+  g+=`<circle cx="${bx.toFixed(0)}" cy="${(by+8).toFixed(0)}" r="9" fill="${['#ffd36b','#ff8a65','#7fe0c8','#ffffff','#f7a8d8'][k%5]}"/>`}}
+g+=`<rect x="0" y="${base-60}" width="1080" height="60" fill="#2c5446"/>`;
+s.innerHTML=g;
+</script></body></html>
