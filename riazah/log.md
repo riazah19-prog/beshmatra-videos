@@ -19,3 +19,4 @@
 - 2026-12-22 | Army officers in BGB get magistracy powers, 20 Dec 2026-19 Jun 2027 | বিজিবির সেনা কর্মকর্তারা পেলেন ম্যাজিস্ট্রেসি ক্ষমতা | Reuters, TBS, Prothom Alo | scheduled 16:00 BD
 - 2026-12-22 | Shama Obaed: Dhaka, Delhi working on conducive environment for PM's visit, no date | প্রধানমন্ত্রীর দিল্লি সফর: অনুকূল পরিবেশ তৈরিতে কাজ | The Daily Star, PTI | scheduled 19:00 BD
 - 2026-12-22 | IGP: police ready for Christmas & New Year's Eve security | বড়দিন ও থার্টি ফার্স্টে নিরাপত্তায় প্রস্তুত পুলিশ | Dhaka Tribune, TBS, The Daily Star | scheduled 21:30 BD
+  - 2026-12-22 FB photo ids: 122156676579160894 (10:00), 122156676627160894 (13:00), 122156676759160894 (16:00), 122156676855160894 (19:00), 122156676909160894 (21:30)
