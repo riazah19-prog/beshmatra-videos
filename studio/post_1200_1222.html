@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(#bfe9ff,#e6f8e0 55%,#9fd67a);position:relative;font-family:HSB;color:#123d36}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:70px;right:70px;background:rgba(255,255,255,.93);border-radius:44px;border-top:16px solid #0f7c6c;box-shadow:0 18px 40px rgba(15,80,60,.25);text-align:center;padding:44px 46px 46px}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#fff;background:#0f7c6c;border-radius:40px;padding:12px 44px 2px}
+.ar{font-family:AM;direction:rtl;font-size:74px;line-height:1.8;color:#0f7c6c;margin:28px 0 10px;white-space:nowrap}
+.q{font-family:BD;font-size:80px;line-height:1.38}
+.q b{color:#d9480f}
+.ref{font-family:HSB,BDL;font-size:46px;color:#0f7c6c;margin-top:22px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#0b5a4f;border:5px solid #ffd43b;border-radius:50px;padding:8px 58px 2px;white-space:nowrap}
+</style></head><body><svg id="s"></svg>
+<div class="card" id="c"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ</div>
+<div class="q">যদি তোমরা <b>কৃতজ্ঞতা</b><br>প্রকাশ কর তাহলে আমি<br>অবশ্যই তোমাদের জন্য<br>(আমার নি‘য়ামাত)<br>বৃদ্ধি করে দেব।</div>
+<div class="ref">সূরা ইবরাহীম ১৪:৭ (অংশ)</div></div>
+<div class="brand" id="b">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,s=document.getElementById('s');
+const c=document.getElementById('c');
+if(feed){c.style.top='70px';c.style.transform='scale(.86)';c.style.transformOrigin='50% 0';}else{c.style.top='300px'}
+document.getElementById('b').style.top=(feed?1220:1480)+'px';
+s.setAttribute('viewBox','0 0 1080 '+H);
+let g='';
+// sun
+g+=`<circle cx="900" cy="${feed?120:150}" r="${feed?70:95}" fill="#ffe066"/><circle cx="900" cy="${feed?120:150}" r="${feed?110:140}" fill="#ffe066" opacity=".3"/>`;
+// clouds
+const cl=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".9"><ellipse cx="0" cy="0" rx="70" ry="34"/><ellipse cx="50" cy="-22" rx="52" ry="40"/><ellipse cx="100" cy="2" rx="62" ry="30"/></g>`;
+g+=cl(90,feed?90:120,1)+cl(560,feed?60:220,.8);
+// hills
+const by=H;
+g+=`<path d="M0 ${by-300}Q270 ${by-420} 560 ${by-310}T1080 ${by-330}V${by}H0Z" fill="#7cc35a"/>`;
+g+=`<path d="M0 ${by-180}Q330 ${by-280} 640 ${by-190}T1080 ${by-210}V${by}H0Z" fill="#4fa346"/>`;
+// trees with fruits
+function tree(x,y,k){let t=`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0L-10 -170H10L14 0Z" fill="#8a5a33"/><circle cx="0" cy="-230" r="110" fill="#2f8f46"/><circle cx="-70" cy="-180" r="70" fill="#3aa055"/><circle cx="70" cy="-185" r="72" fill="#3aa055"/>`;
+ const f=[[-50,-260],[40,-280],[-80,-170],[80,-200],[0,-190],[20,-330],[-20,-150],[60,-140]];for(const[a,b]of f)t+=`<circle cx="${a}" cy="${b}" r="15" fill="#ff6b3d"/>`;return t+'</g>'}
+g+=tree(130,by-150,feed?.75:1)+tree(950,by-170,feed?.7:.95);
+// flowers
+for(let i=0;i<16;i++){const x=40+i*66+(i%2)*20,y=by-60-(i%3)*35;const col=['#ffd43b','#ff8fab','#ffffff'][i%3];
+ g+=`<g transform="translate(${x} ${y})"><path d="M0 0V40" stroke="#2b7a35" stroke-width="5"/>`;for(let j=0;j<5;j++){const a=j*72*Math.PI/180;g+=`<circle cx="${(12*Math.cos(a)).toFixed(1)}" cy="${(12*Math.sin(a)).toFixed(1)}" r="10" fill="${col}"/>`}g+=`<circle r="8" fill="#e8590c"/></g>`}
+s.innerHTML=g;
+</script></body></html>
