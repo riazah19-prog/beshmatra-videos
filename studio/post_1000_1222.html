@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#5d6f8f,#8fa7c4 35%,#cfe0ec 60%,#e9f2f6);position:relative;font-family:HSB,HSL;color:#1d2b4a}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:50px;right:50px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#1d2b4a;background:#ffd166;border-radius:16px;padding:16px 50px 4px;box-shadow:0 8px 0 #c9962e}
+.card{background:rgba(255,255,255,.92);border-radius:40px;padding:26px 30px 34px;margin-top:34px;box-shadow:0 14px 40px rgba(29,43,74,.25)}
+.q{font-family:BD,BDL,HSL;font-size:78px;white-space:nowrap;line-height:1.38;margin:0 0 26px}
+.o{display:flex;align-items:center;gap:30px;background:#eef4fa;border-left:16px solid #2f5d9a;border-radius:24px;font-size:64px;height:128px;width:820px;margin:0 auto 18px;padding-left:24px;text-align:left}
+.o b{font-family:BD;color:#fff;background:#2f5d9a;border-radius:20px;width:92px;height:92px;line-height:112px;font-size:54px;text-align:center;flex:none}
+.o span{padding-top:12px}
+.cta{font-size:56px;margin-top:22px;color:#2f5d9a}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#1d2b4a;background:#ffd166;border:5px solid #fff;border-radius:50px;padding:8px 56px 2px;white-space:nowrap}
+.feed .tag{font-size:46px;padding:12px 44px 2px}
+.feed .card{margin-top:22px;padding:18px 26px 24px}
+.feed .q{font-size:70px;margin-bottom:16px}.feed .o{height:106px;font-size:56px;margin-bottom:12px}.feed .o b{width:78px;height:78px;line-height:96px;font-size:46px}
+.feed .cta{margin-top:12px;font-size:48px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="card"><div class="q">আল্লাহর আদেশে কোন নবী<br>মহাপ্লাবনের আগে বিশাল<br>নৌকা তৈরি করেছিলেন?</div>
+<div class="o"><b>ক</b><span>হযরত সালেহ (আ.)</span></div><div class="o"><b>খ</b><span>হযরত ইয়াকুব (আ.)</span></div><div class="o"><b>গ</b><span>হযরত নূহ (আ.)</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed){document.body.classList.add('feed');w.style.top='40px';br.style.bottom='36px'}else{w.style.top='270px';br.style.top='1440px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// clouds
+const cloud=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${c}"><ellipse cx="0" cy="0" rx="120" ry="50"/><ellipse cx="-70" cy="10" rx="80" ry="40"/><ellipse cx="80" cy="12" rx="90" ry="38"/><ellipse cx="10" cy="-36" rx="70" ry="50"/></g>`;
+g+=cloud(150,feed?60:110,1,'#4c5d7c')+cloud(900,feed?40:80,1.2,'#53648a');
+// rain
+for(let i=0;i<40;i++){const x=(i*97)%1080,y=(i*53)%(feed?140:240)+(feed?20:60);g+=`<line x1="${x}" y1="${y}" x2="${x-10}" y2="${y+34}" stroke="#dbe6f3" stroke-width="4" stroke-linecap="round" opacity=".5"/>`}
+// rainbow
+const ry=H-(feed?150:200);
+['#e85d5d','#f39c4a','#f7d15a','#7cc576','#5aa9e6','#7b6fd1'].forEach((c,i)=>{const r=640-i*22;g+=`<path d="M${540-r} ${ry}A${r} ${r} 0 0 1 ${540+r} ${ry}" fill="none" stroke="${c}" stroke-width="22" opacity=".55"/>`});
+// sea
+const y=H-(feed?200:240);
+g+=`<path d="M0 ${y}Q135 ${y-40} 270 ${y}T540 ${y}T810 ${y}T1080 ${y}V${H}H0Z" fill="#3f7fb8"/>`;
+// boat
+const by=y+10;
+g+=`<g transform="translate(${feed?540:540} ${by}) scale(${feed?0.75:0.72})"><path d="M-260 -40H260L200 50H-200Z" fill="#8a5a2b"/><rect x="-160" y="-110" width="320" height="70" rx="10" fill="#a8723c"/><path d="M-90 -110L0 -170L90 -110Z" fill="#6e4520"/><line x1="-200" y1="0" x2="200" y2="0" stroke="#6e4520" stroke-width="6"/></g>`;
+g+=`<path d="M0 ${y+40}Q135 ${y} 270 ${y+40}T540 ${y+40}T810 ${y+40}T1080 ${y+40}V${H}H0Z" fill="#2c6aa3"/>`;
+g+=`<path d="M0 ${y+120}Q180 ${y+80} 360 ${y+120}T720 ${y+120}T1080 ${y+120}V${H}H0Z" fill="#1f5389"/>`;
+s.innerHTML=g;
+</script></body></html>
