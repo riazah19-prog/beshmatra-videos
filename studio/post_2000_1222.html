@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 78%,#2f6b3f 0,#163d2a 45%,#0b2219 100%);position:relative;font-family:HSB;color:#fdf3d8}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.box{position:absolute;left:70px;right:70px;text-align:center}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#163d2a;background:#ffc857;border-radius:14px;padding:12px 40px 2px;transform:rotate(-2deg)}
+.ar{font-family:AM;font-size:92px;line-height:1.6;color:#ffc857;margin-top:34px;direction:rtl}
+.q{font-family:NSB;font-size:84px;line-height:1.45;margin-top:18px;color:#fdf3d8;text-shadow:0 4px 14px rgba(0,0,0,.45)}
+.q b{color:#ffc857}
+.ref{display:inline-block;font-family:HSB;font-size:48px;color:#fdf3d8;margin-top:34px;border-top:4px solid #ffc857;padding-top:16px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#c8553d;border:5px solid #ffc857;border-radius:50px;padding:8px 58px 2px;white-space:nowrap}
+</style></head><body><svg id="s"></svg>
+<div class="box" id="c"><div class="tag">আল-কুরআনের দোয়া</div>
+<div class="ar">وَقُل رَّبِّ زِدْنِى عِلْمًۭا</div>
+<div class="q">‘হে আমার প্রতিপালক!<br><b>জ্ঞানে</b> আমায় সমৃদ্ধি<br>দান করুন।’</div>
+<div class="ref">সূরা ত্বা-হা ২০:১১৪ (অংশ)</div></div>
+<div class="brand" id="b">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,s=document.getElementById('s');
+document.getElementById('c').style.top=(feed?70:330)+'px';
+document.getElementById('b').style.top=(feed?1225:1470)+'px';
+s.setAttribute('viewBox','0 0 1080 '+H);
+let g='';
+// soft dots of light
+for(let i=0;i<60;i++){const x=(i*173)%1080,y=(i*311)%(H*0.6);g+=`<circle cx="${x}" cy="${y}" r="${2+i%4}" fill="#ffe7a8" opacity="${.15+(i%5)*.07}"/>`}
+// open book glowing near bottom (feed: small, story: larger)
+const bx=540,byy=feed?1100:1330,sc=feed?0.85:1.2;
+g+=`<g transform="translate(${bx} ${byy}) scale(${sc})">`;
+g+=`<ellipse cx="0" cy="-20" rx="360" ry="140" fill="#ffc857" opacity=".18"/>`;
+for(let i=0;i<9;i++){const a=-160+i*17.5;g+=`<path d="M0 -40 L${(Math.cos(a*Math.PI/180)*420).toFixed(0)} ${(Math.sin(a*Math.PI/180)*260-40).toFixed(0)}" stroke="#ffe7a8" stroke-width="10" opacity=".14" stroke-linecap="round"/>`}
+g+=`<path d="M0 0 Q-120 -50 -260 -20 L-260 60 Q-120 30 0 80Z" fill="#fdf3d8"/><path d="M0 0 Q120 -50 260 -20 L260 60 Q120 30 0 80Z" fill="#f5e4bb"/>`;
+g+=`<path d="M0 80 Q-120 30 -260 60 L-270 80 Q-130 52 0 100 Q130 52 270 80 L260 60 Q120 30 0 80Z" fill="#8b4a2b"/>`;
+for(let k=0;k<4;k++){g+=`<path d="M-230 ${-2+k*16} Q-120 ${-28+k*14} -30 ${8+k*14}" stroke="#c8a76a" stroke-width="4" fill="none"/><path d="M230 ${-2+k*16} Q120 ${-28+k*14} 30 ${8+k*14}" stroke="#c8a76a" stroke-width="4" fill="none"/>`}
+g+=`</g>`;
+// leafy vines in corners
+const vine=(x,y,f)=>{let v=`<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M0 0 Q90 60 120 200" stroke="#4f9a5a" stroke-width="7" fill="none"/>`;for(let j=0;j<5;j++){const t=j/4,px=90*t+20*t,py=200*t*t+40*t;v+=`<ellipse cx="${px+22}" cy="${py}" rx="26" ry="12" fill="#6cc070" transform="rotate(35 ${px+22} ${py})"/>`}return v+'</g>'};
+g+=vine(0,0,1)+vine(1080,0,-1);
+s.innerHTML=g;
+</script></body></html>
