@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(160deg,#0c5c63,#123a6b 60%,#1b2350);position:relative;font-family:HSB;color:#2a1d3f}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:80px;right:80px;background:#fff8ec;border-radius:40px;border-left:22px solid #ff7a59;border-right:22px solid #ff7a59;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center;padding:50px 40px 50px}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#fff8ec;background:#123a6b;border:4px solid #f2c14e;border-radius:40px;padding:12px 44px 2px}
+.q{font-family:BD;font-size:86px;line-height:1.38;margin-top:40px;color:#2a1d3f}
+.q b{color:#e8573a}
+.ref{font-family:HSB;font-size:48px;color:#0c5c63;margin-top:30px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#123a6b;background:#f2c14e;border:5px solid #fff8ec;border-radius:50px;padding:8px 58px 2px;white-space:nowrap}
+</style></head><body><svg id="s"></svg>
+<div class="card" id="c"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="q">কল্যাণকর কাজ<br>করে যাও, নিশ্চয়ই<br>আল্লাহ <b>কল্যাণকারীদেরকে</b><br>ভালবাসেন।</div>
+<div class="ref">সূরা আল-বাকারা ২:১৯৫ (অংশ)</div></div>
+<div class="brand" id="b">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,s=document.getElementById('s');
+const c=document.getElementById('c');
+if(feed){c.style.top='90px';}else{c.style.top='420px'}
+document.getElementById('b').style.top=(feed?1215:1460)+'px';
+s.setAttribute('viewBox','0 0 1080 '+H);
+let g='';
+// gold 8-point star pattern
+const star=(x,y,r)=>{let p='';for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.55:r;p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+for(let y=60;y<H;y+=150)for(let x=(Math.round(y/150)%2)*75;x<1160;x+=150){g+=`<path d="${star(x,y,34)}" fill="none" stroke="#f2c14e" stroke-width="3" opacity=".28"/><circle cx="${x}" cy="${y}" r="6" fill="#f2c14e" opacity=".35"/>`}
+// tulips at bottom
+const by=H;
+g+=`<path d="M0 ${by-90}Q540 ${by-170} 1080 ${by-90}V${by}H0Z" fill="#0a3b45"/>`;
+for(let i=0;i<11;i++){const x=50+i*98,y=by-120-(i%2)*30,col=['#ff7a59','#f2c14e','#ff9ec4'][i%3];
+ g+=`<path d="M${x} ${y}V${y+110}" stroke="#3aa76d" stroke-width="7"/><path d="M${x} ${y+70}q-30 -10 -34 -40q30 6 34 30" fill="#3aa76d"/>`;
+ g+=`<path d="M${x-26} ${y-40}L${x-26} ${y}Q${x} ${y+22} ${x+26} ${y}L${x+26} ${y-40}L${x+13} ${y-22}L${x} ${y-44}L${x-13} ${y-22}Z" fill="${col}"/>`}
+s.innerHTML=g;
+</script></body></html>
