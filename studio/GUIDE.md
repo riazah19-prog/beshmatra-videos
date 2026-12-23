@@ -1,7 +1,7 @@
 # How to make a video
 Three formats. `fb.js`, `tt.js`, `yt.js` are finished examples; copy their structure, not their content.
 - Facebook: Islamic, 1080x1920, 35-85 s. Nature sound only, no musical instruments.
-- TikTok: Islamic shorts (sahih hadith, Quran verse, dua, good manners), 1080x1920, 63-90 s. Nature sound only, no beat. (Changed from amazing facts on 2026-12-21 at Riaz's request.)
+- TikTok: Islamic and Islamic motivational videos only, 1080x1920, 62-90 s, 2-3 a day, with calm original music (see "TikTok cinematic style" below). (Changed 2026-12-23 at Riaz's request; before that nature sound only.)
 - YouTube: history or how-things-work explainer, 1920x1080, 1.5-3 min, "what / why / how" structure. Own look and name.
 
 1. Topic: read topics.md and pick something new. Verify every fact with at least two reliable web sources. Drop disputed facts.
@@ -18,3 +18,12 @@ Three formats. `fb.js`, `tt.js`, `yt.js` are finished examples; copy their struc
 Artwork must fill the whole frame, edge to edge, in every scene. Never leave a black, near-black or flat plain strip along any edge, never put a landscape video inside a vertical frame, and never add a frame, blurred bars or a watermark. Night scenes use clear blues with detail (water, stars, hills) down to the last row, not near-black.
 Check every finished video at 6 or more moments: `ffmpeg -ss T -i FILE -t 1 -vf cropdetect=limit=24:round=2:reset=1 -f null -` must report the full frame size (for example crop=1080:1920:0:0). If not, fix the scene and render again.
 The first frame must already show the opening text clearly, because it becomes the cover.
+
+## TikTok cinematic style (from 2026-12-23, Riaz wants the videos to look beautiful)
+- Standard to match: `tt_sabr.js` (picture) and `snd_sabr.py` (music), result `videos/2026-12-23_tiktok_sabr_cinematic.mp4`. No flat cartoon icons, bubbles or emoji-style art on TikTok any more.
+- One rich living world per video with depth: textured clouds, layered hills with mist, reflections, warm light, slow camera moves, soft dissolves, and a change over the video that carries the message (storm to dawn, desert to oasis, seed to tree, dark street to lit window).
+- New world and palette every time. Reuse the techniques (fbmTex, world, water strips, light motes, capC), not the same mosque-by-a-lake picture. Never two mosque scenes in a row.
+- Captions: Noto Serif Bengali, white with soft shadow, key words gold with *stars*, centred, between y=1250 and y=1500 so TikTok's buttons do not cover them. First frame shows the hook.
+- Quran verse: its own ornamental scene, Arabic copied exactly from quran.com, Bangla translation, reference label.
+- Music: composed in code like snd_sabr.py (warm pad, sparse soft piano, no drums, no beat), new chords and melody each video, clearly under the voice. Never download or copy music, nasheeds or sounds. Mix about -14 LUFS.
+- Scholars: use the idea of one point from a published talk, in our own words and with our own voice, and name the scholar with the label "আলোচনা অবলম্বনে, আমাদের ভাষায়". Never copy or clone a scholar's voice, use their recording, photo or face, or invent a quote. Own recordings may be used only when Riaz supplies the file and says the scholar or channel gave permission.
