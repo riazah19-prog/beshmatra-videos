@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 30%,#10b981,#047857 45%,#064e3b);position:relative;font-family:HSB,HSL;color:#064e3b}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:70px;right:70px;text-align:center;background:#fffbeb;border:8px solid #fbbf24;border-radius:60px 60px 40px 40px;padding:40px 40px 44px;box-shadow:0 0 0 10px rgba(255,251,235,.25),0 18px 40px rgba(0,0,0,.4)}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#064e3b;background:#fbbf24;border-radius:50px;padding:10px 50px 0}
+.q{font-family:BD,BDL,HSL;font-size:76px;line-height:1.38;margin:30px 0 28px;color:#064e3b}
+.q em{font-style:normal;color:#be185d}
+.o{display:flex;align-items:center;gap:26px;background:#ecfdf5;border-bottom:8px solid #34d399;border-radius:26px;font-size:60px;height:122px;width:840px;margin:0 auto 22px;padding-left:18px;text-align:left}
+.o b{font-family:BD;color:#fff;background:#be185d;border-radius:50%;width:88px;height:88px;line-height:108px;font-size:54px;text-align:center;flex:none}
+.o span{padding-top:12px}
+.cta{display:inline-block;font-size:54px;margin-top:14px;color:#fff;background:#047857;border-radius:40px;padding:10px 40px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#be185d;border:5px solid #fde68a;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .wrap{padding:28px 36px 30px}
+.feed .tag{font-size:46px;padding:8px 42px 0}
+.feed .q{font-size:64px;margin:18px 0 18px}.feed .o{height:102px;font-size:54px;margin-bottom:14px}.feed .o b{width:74px;height:74px;line-height:92px;font-size:46px}
+.feed .cta{margin-top:6px;font-size:46px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q">পবিত্র কুরআনের কোন সূরার<br>শুরুতে <em>‘বিসমিল্লাহ’</em> নেই?</div>
+<div class="o"><b>ক</b><span>সূরা আত-তাওবা</span></div><div class="o"><b>খ</b><span>সূরা ইয়াসিন</span></div><div class="o"><b>গ</b><span>সূরা আল-মুলক</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed){document.body.classList.add('feed');w.style.top='200px';br.style.bottom='30px'}else{document.querySelector('.q').innerHTML='পবিত্র কুরআনের কোন<br>সূরার শুরুতে<br><em>‘বিসমিল্লাহ’</em> নেই?';w.style.top='330px';br.style.top='1470px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+const star=(cx,cy,R,c,o)=>{let p='';for(let i=0;i<16;i++){const a=Math.PI*i/8,rr=i%2?R*.6:R;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="none" stroke="${c}" stroke-width="3" opacity="${o}"/>`};
+for(let y=0;y<H+120;y+=120)for(let x=(y/120%2)*60;x<1140;x+=120)g+=star(x,y,40,'#a7f3d0',.18);
+// corner arches of light
+g+=`<circle cx="0" cy="0" r="260" fill="#fbbf24" opacity=".12"/><circle cx="1080" cy="${H}" r="320" fill="#fbbf24" opacity=".12"/>`;
+// open book at top (story) 
+if(!feed){const y=180;g+=`<path d="M540 ${y+110} C460 ${y+70} 380 ${y+70} 330 ${y+90} V${y} C380 ${y-20} 460 ${y-20} 540 ${y+20}Z" fill="#fffbeb"/><path d="M540 ${y+110} C620 ${y+70} 700 ${y+70} 750 ${y+90} V${y} C700 ${y-20} 620 ${y-20} 540 ${y+20}Z" fill="#fef3c7"/><path d="M540 ${y+20} V${y+110}" stroke="#d97706" stroke-width="5"/>`;
+for(let i=0;i<3;i++){g+=`<path d="M370 ${y+20+i*22} C420 ${y+5+i*22} 480 ${y+10+i*22} 515 ${y+30+i*22}" stroke="#34d399" stroke-width="5" fill="none"/><path d="M710 ${y+20+i*22} C660 ${y+5+i*22} 600 ${y+10+i*22} 565 ${y+30+i*22}" stroke="#34d399" stroke-width="5" fill="none"/>`}}
+// leaves bottom
+for(const [x,rot] of [[90,-30],[180,-10],[900,15],[990,35]]){const y=H-90;g+=`<ellipse cx="${x}" cy="${y}" rx="34" ry="90" fill="#34d399" opacity=".55" transform="rotate(${rot} ${x} ${y+60})"/>`}
+s.innerHTML=g;
+</script></body></html>
