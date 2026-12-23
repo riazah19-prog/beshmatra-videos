@@ -25,3 +25,4 @@
 - 2026-12-23 | Draft amendment: 7-member Speaker-led panel to pick caretaker chief, not final | তত্ত্বাবধায়ক সরকারপ্রধান বাছাই: ৭ সদস্যের কমিটির প্রস্তাব | The Daily Star, Ajker Patrika | scheduled 16:00 BD
 - 2026-12-23 | BGB fires 3 rounds at drone over Darshana border, patrols increased | দর্শনা সীমান্তে ড্রোন দেখে তিন রাউন্ড গুলি বিজিবির | Prothom Alo, Dhaka Tribune, The Daily Star, TBS | scheduled 19:00 BD
 - 2026-12-23 | India MEA: Hasina needs Bangladesh travel document to return; extradition a legal matter | হাসিনাকে ট্রাভেল ডকুমেন্ট নিতে হবে বাংলাদেশ থেকে: ভারত | The Daily Star, TBS, Daily Sun | scheduled 21:30 BD
+  - 2026-12-23 FB photo ids: 122156844285160894 (10:00), 122156844387160894 (13:00), 122156844471160894 (16:00), 122156844561160894 (19:00), 122156844651160894 (21:30)
