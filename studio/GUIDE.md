@@ -27,3 +27,9 @@ The first frame must already show the opening text clearly, because it becomes t
 - Quran verse: its own ornamental scene, Arabic copied exactly from quran.com, Bangla translation, reference label.
 - Music: composed in code like snd_sabr.py (warm pad, sparse soft piano, no drums, no beat), new chords and melody each video, clearly under the voice. Never download or copy music, nasheeds or sounds. Mix about -14 LUFS.
 - Scholars: use the idea of one point from a published talk, in our own words and with our own voice, and name the scholar with the label "আলোচনা অবলম্বনে, আমাদের ভাষায়". Never copy or clone a scholar's voice, use their recording, photo or face, or invent a quote. Own recordings may be used only when Riaz supplies the file and says the scholar or channel gave permission.
+
+## TikTok with a scholar's sound (from 2026-12-23, Riaz's choice, now the normal way)
+- Pick the TikTok sound first (a public tiktok.com video or sound page of a scholar's talk), then make a SILENT cinematic video (no voice, no music, no audio track) on the same subject. Riaz adds the sound himself in the TikTok app with "Use this sound" / Add sound, and the caption credits the scholar and the account.
+- Never download the sound or put it in the file. We cannot hear TikTok sounds: judge only by the title and caption, and tell Riaz to listen first.
+- On-screen text is a verified verse or sahih hadith plus short lines of our own. Never show words as the scholar's own words.
+- Render silent: join the parts with -c copy and -an.
