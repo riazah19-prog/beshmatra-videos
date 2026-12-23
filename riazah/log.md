@@ -20,3 +20,8 @@
 - 2026-12-22 | Shama Obaed: Dhaka, Delhi working on conducive environment for PM's visit, no date | প্রধানমন্ত্রীর দিল্লি সফর: অনুকূল পরিবেশ তৈরিতে কাজ | The Daily Star, PTI | scheduled 19:00 BD
 - 2026-12-22 | IGP: police ready for Christmas & New Year's Eve security | বড়দিন ও থার্টি ফার্স্টে নিরাপত্তায় প্রস্তুত পুলিশ | Dhaka Tribune, TBS, The Daily Star | scheduled 21:30 BD
   - 2026-12-22 FB photo ids: 122156676579160894 (10:00), 122156676627160894 (13:00), 122156676759160894 (16:00), 122156676855160894 (19:00), 122156676909160894 (21:30)
+- 2026-12-23 | Robi, Banglalink buy 4.4MHz of 900MHz band for ~Tk256cr, 4MHz unsold | রবি-বাংলালিংক কিনল ৪.৪ মেগাহার্টজ, অর্ধেক অবিক্রীত | The Daily Star, bdnews24, The Financial Express | scheduled 10:00 BD
+- 2026-12-23 | ICT minister: Tk48 lakh stolen from 3 banks in cyberattacks, money in country; BB teams to 12 banks | সাইবার হামলায় তিন ব্যাংক থেকে খোয়া ৪৮ লাখ টাকা | TBS, The Daily Star, Dhaka Tribune | scheduled 13:00 BD
+- 2026-12-23 | Draft amendment: 7-member Speaker-led panel to pick caretaker chief, not final | তত্ত্বাবধায়ক সরকারপ্রধান বাছাই: ৭ সদস্যের কমিটির প্রস্তাব | The Daily Star, Ajker Patrika | scheduled 16:00 BD
+- 2026-12-23 | BGB fires 3 rounds at drone over Darshana border, patrols increased | দর্শনা সীমান্তে ড্রোন দেখে তিন রাউন্ড গুলি বিজিবির | Prothom Alo, Dhaka Tribune, The Daily Star, TBS | scheduled 19:00 BD
+- 2026-12-23 | India MEA: Hasina needs Bangladesh travel document to return; extradition a legal matter | হাসিনাকে ট্রাভেল ডকুমেন্ট নিতে হবে বাংলাদেশ থেকে: ভারত | The Daily Star, TBS, Daily Sun | scheduled 21:30 BD
