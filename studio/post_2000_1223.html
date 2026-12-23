@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#2b4a8a,#6a7fc0 30%,#e7a6b8 58%,#ffd9a8 72%);position:relative;font-family:HSB}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:80px;right:80px;background:rgba(255,255,255,.9);border-radius:40px;border-top:16px solid #3b3f8f;box-shadow:0 18px 44px rgba(20,20,60,.35);text-align:center;color:#26285e;padding:56px 56px 54px}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#26285e;background:#ffd36b;border-radius:18px;padding:12px 42px 0}
+.q{font-family:NSB;font-size:80px;line-height:1.55;margin:40px 0 36px}
+.q em{font-style:normal;color:#c2416b}
+.ref{display:inline-block;font-family:HSB;font-size:44px;color:#fff;background:#c2416b;border-radius:30px;padding:10px 36px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#ffd36b;background:#3a1f4d;border:6px solid #ffd36b;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .card{padding:40px 50px 40px}
+.feed .tag{font-size:42px;padding:8px 36px 0}
+.feed .q{font-size:66px;margin:26px 0 24px}.feed .ref{font-size:38px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="card" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="q">যারা <em>ক্রোধ সংবরণকারী</em><br>এবং মানুষের প্রতি<br><em>ক্ষমাশীল</em>, আল্লাহ<br>সৎকর্মশীলদের ভালবাসেন।</div>
+<div class="ref">সূরা আলে-ইমরান ৩:১৩৪</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed)document.body.classList.add('feed');
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+const hz=feed?H*0.74:H*0.7; // horizon
+// stars top
+for(let i=0;i<40;i++){const x=(i*137)%1080,y=(i*71)%(hz*0.35);g+=`<circle cx="${x}" cy="${y+20}" r="${i%3?2:3.5}" fill="#fff" opacity=".7"/>`}
+// sun at horizon
+g+=`<circle cx="540" cy="${hz}" r="230" fill="#ffe7b0" opacity=".35"/><circle cx="540" cy="${hz}" r="130" fill="#fff1c9"/>`;
+// mountains
+g+=`<path d="M0 ${hz}L0 ${hz-150}L160 ${hz-260}L300 ${hz-120}L420 ${hz-210}L560 ${hz-60}L700 ${hz-230}L860 ${hz-110}L960 ${hz-190}L1080 ${hz-90}V${hz}Z" fill="#6c4f8f" opacity=".85"/>`;
+g+=`<path d="M0 ${hz}L0 ${hz-60}L220 ${hz-130}L400 ${hz-50}L620 ${hz-120}L840 ${hz-40}L1080 ${hz-110}V${hz}Z" fill="#4a3570"/>`;
+// lake
+g+=`<rect x="0" y="${hz}" width="1080" height="${H-hz}" fill="#4f6fb0"/><rect x="0" y="${hz}" width="1080" height="${H-hz}" fill="url(#lk)"/>`;
+g+=`<defs><linearGradient id="lk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b6a6" stop-opacity=".8"/><stop offset="1" stop-color="#2b4a8a" stop-opacity=".9"/></linearGradient></defs>`;
+// sun reflection lines
+for(let k=0;k<8;k++){const y=hz+18+k*26,wd=200-k*18;g+=`<rect x="${540-wd/2}" y="${y}" width="${wd}" height="7" rx="4" fill="#fff1c9" opacity="${.8-k*.08}"/>`}
+// reeds left/right
+for(const [x0,d] of [[30,1],[1050,-1]])for(let k=0;k<7;k++){const x=x0+d*k*22,hh=140+(k%3)*50;g+=`<path d="M${x} ${H}Q${x+d*10} ${H-hh/2} ${x+d*(k%2?18:-6)} ${H-hh}" stroke="#1f2c55" stroke-width="7" fill="none" stroke-linecap="round"/>`}
+s.innerHTML=g;
+if(feed){w.style.top='170px';br.style.bottom='30px'}else{w.style.top='430px';br.style.top='1470px'}
+</script></body></html>
