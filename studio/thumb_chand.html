@@ -1,0 +1,20 @@
+<style>/*FONTS*/*{margin:0}body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Baloo Da 2';background:radial-gradient(circle at 78% 40%,#3a2f8a 0,#14236a 38%,#060d2e 80%)}
+.st{position:absolute;border-radius:50%;background:#fff}
+.t1{position:absolute;left:56px;top:70px;font-size:150px;color:#fff;line-height:1.05;text-shadow:0 7px 0 #050a26,0 0 30px #050a26cc}
+.t1 span{color:#ffd23f}.t2{position:absolute;left:60px;top:470px;font-size:58px;color:#071233;background:#5fd4ff;padding:2px 34px;border-radius:22px;text-shadow:none}
+.row{position:absolute;left:60px;top:590px;display:flex;gap:22px}
+</style>
+<div class=t1>চাঁদ কেন<br><span>বদলায়?</span></div><div class=t2>৮টি কলার রহস্য</div>
+<svg style="position:absolute;right:40px;top:40px" width=520 height=520 viewBox="0 0 520 520">
+<defs><radialGradient id=m cx=.4 cy=.38 r=.7><stop offset=0 stop-color="#fffbea"/><stop offset=.7 stop-color="#ece2c2"/><stop offset=1 stop-color="#c9bb94"/></radialGradient>
+<radialGradient id=gl><stop offset=0 stop-color="#dfe9ff" stop-opacity=.7 /><stop offset=1 stop-color="#dfe9ff" stop-opacity=0 /></radialGradient></defs>
+<circle cx=260 cy=260 r=258 fill="url(#gl)"/><circle cx=260 cy=260 r=180 fill="#1d2850"/>
+<path d="M260 80 A180 180 0 0 1 260 440 A70 180 0 0 1 260 80Z" fill="url(#m)"/>
+<g fill="#b3a27a" opacity=.55><ellipse cx=330 cy=200 rx=40 ry=30 /><ellipse cx=360 cy=320 rx=30 ry=24 /><circle cx=300 cy=380 r=16 /><circle cx=395 cy=250 r=12 /></g></svg>
+<div class=row id=r></div>
+<script>
+const r=document.getElementById('r');
+for(let i=0;i<8;i++){const a=i*Math.PI/4,k=Math.cos(a),wane=a>Math.PI,R=34;const rx=Math.abs(k)*R+.01,sweep=k>0?0:1;
+const s=`<svg width=78 height=78 viewBox="-39 -39 78 78"><circle r=${R} fill="#2a3566" stroke="#9fc3ff55" stroke-width=2 /><g transform="scale(${wane?-1:1},1)">${i==0?'':`<path d="M0 -${R} A${R} ${R} 0 0 1 0 ${R} A${rx} ${R} 0 0 ${sweep} 0 -${R}Z" fill="#f4edd4"/>`}</g></svg>`;r.insertAdjacentHTML('beforeend',s)}
+for(let i=0;i<70;i++){const d=document.createElement('i');d.className='st';const z=Math.random()*3+1;Object.assign(d.style,{left:Math.random()*1280+'px',top:Math.random()*720+'px',width:z+'px',height:z+'px',opacity:.4+Math.random()*.6});document.body.prepend(d)}
+</script>
