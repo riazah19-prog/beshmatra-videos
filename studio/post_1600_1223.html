@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#0f3b57,#11706f 45%,#5fb3a1 75%,#bfe3c6);position:relative;font-family:HSB,HSL}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:90px;right:90px;background:#fffdf4;border:6px solid #f5b81c;border-radius:56px;box-shadow:0 18px 40px rgba(0,0,0,.3);text-align:center;color:#0f3b57;padding:60px 60px 56px}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#fff;background:#e2574c;border-radius:40px;padding:12px 46px 0}
+.ar{font-family:AM;font-size:76px;color:#11706f;direction:rtl;margin:40px 0 6px;line-height:1.6}
+.q{font-family:NSB;font-size:84px;line-height:1.5;margin:6px 0 34px}
+.q em{font-style:normal;color:#e2574c}
+.ref{display:inline-block;font-family:HSB;font-size:44px;color:#fff;background:#0f3b57;border-radius:30px;padding:10px 36px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#0f3b57;background:#fff;border:6px solid #f5b81c;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .card{padding:44px 50px 42px}
+.feed .tag{font-size:42px;padding:8px 38px 0}
+.feed .ar{font-size:62px;margin:24px 0 0}.feed .q{font-size:70px;margin:0 0 22px}.feed .ref{font-size:38px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="card" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">وَقُولُوا۟ لِلنَّاسِ حُسْنًۭا</div>
+<div class="q">এবং মানুষের সাথে<br><em>সদালাপ</em> করবে</div>
+<div class="ref">সূরা আল-বাকারা ২:৮৩</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed)document.body.classList.add('feed');
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// hexagon lattice, faint
+const r=46,dx=r*Math.sqrt(3);
+for(let row=0,y=0;y<H*0.7;row++,y=row*r*1.5)for(let x=(row%2?dx/2:0)-dx;x<1150;x+=dx){let p='';for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);p+=(k?'L':'M')+(x+r*Math.cos(a)).toFixed(1)+' '+(y+r*Math.sin(a)).toFixed(1)}g+=`<path d="${p}Z" fill="none" stroke="#bfe3c6" stroke-opacity=".12" stroke-width="3"/>`}
+// sun glow top right
+g+=`<circle cx="900" cy="${feed?120:200}" r="190" fill="#f5b81c" opacity=".18"/><circle cx="900" cy="${feed?120:200}" r="95" fill="#ffd35c" opacity=".9"/>`;
+// hills
+g+=`<path d="M0 ${H-260}Q270 ${H-360} 560 ${H-270}T1080 ${H-300}V${H}H0Z" fill="#3f9a6b"/><path d="M0 ${H-170}Q300 ${H-250} 620 ${H-170}T1080 ${H-190}V${H}H0Z" fill="#2f7d55"/>`;
+// sunflowers
+function flower(x,y,sc){let f=`<g transform="translate(${x} ${y}) scale(${sc})"><path d="M0 0V180" stroke="#1f6b3f" stroke-width="10"/><path d="M0 110q-50 -10 -60 -50q40 0 60 40M0 140q50 -10 60 -50q-40 0 -60 40" fill="#2f9e5c"/>`;for(let k=0;k<14;k++){f+=`<ellipse cx="0" cy="-44" rx="15" ry="36" fill="#f5b81c" transform="rotate(${k*360/14})"/>`}f+=`<circle r="30" fill="#7a4a1d"/><circle r="18" fill="#5a3412"/></g>`;return f}
+const fl=feed?[[60,H-150,.8],[200,H-110,.65],[880,H-115,.65],[1020,H-150,.8]]:[[70,H-210,1],[230,H-150,.8],[400,H-110,.65],[680,H-110,.65],[850,H-150,.8],[1010,H-210,1]];
+for(const [x,y,sc] of fl)g+=flower(x,y,sc);
+// birds
+for(const [x,y] of (feed?[[150,90],[230,60]]:[[140,150],[230,110],[310,170]]))g+=`<path d="M${x-22} ${y}q12 -14 22 0q10 -14 22 0" stroke="#fffdf4" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+s.innerHTML=g;
+if(feed){w.style.top='250px';br.style.bottom='26px'}else{w.style.top='520px';br.style.top='1470px'}
+</script></body></html>
