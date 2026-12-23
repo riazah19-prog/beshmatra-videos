@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#5b1a2b,#8a2e3b 40%,#c2603f 80%,#e39a5a);position:relative;font-family:HSB,HSL}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:120px;right:120px;text-align:center;color:#4a1420}
+.tag{display:inline-block;font-family:BD;font-size:50px;color:#fff7e6;background:#7c2d12;border:4px solid #fbbf24;border-radius:40px;padding:12px 46px 0}
+.ar{font-family:AM;font-size:64px;color:#9a3412;direction:rtl;margin:34px 0 10px;line-height:1.6}
+.q{font-family:NSB;font-size:70px;line-height:1.55;margin:10px 0 26px}
+.q em{font-style:normal;color:#c2410c}
+.ref{display:inline-block;font-family:HSB;font-size:44px;color:#fff;background:#9f1239;border-radius:30px;padding:10px 36px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#5b1a2b;background:#fbbf24;border:5px solid #fff7e6;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .wrap{left:120px;right:120px}
+.feed .tag{font-size:42px;padding:8px 38px 0}
+.feed .ar{font-size:52px;margin:20px 0 4px}.feed .q{font-size:58px;margin:4px 0 18px}.feed .ref{font-size:38px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ</div>
+<div class="q">যখন আমার বান্দাগণ আমার সম্পর্কে তোমার নিকট জিজ্ঞেস করে, আমি তো (তাদের) <em>নিকটেই</em></div>
+<div class="ref">সূরা আল-বাকারা ২:১৮৬</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed)document.body.classList.add('feed');
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// faint 8-point stars pattern
+for(let y=40;y<H;y+=140)for(let x=(y/140%2?70:0);x<1100;x+=140)g+=`<g transform="translate(${x} ${y})" fill="none" stroke="#fbbf24" stroke-opacity=".13" stroke-width="3"><rect x="-26" y="-26" width="52" height="52"/><rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/></g>`;
+// arch window (cream)
+const ax=70,aw=940,tp=feed?120:230,bot=feed?1180:1640,cx=540,rad=aw/2;
+const arch=(o)=>`M${ax+o} ${bot-o}V${tp+rad}Q${ax+o} ${tp+o} ${cx} ${tp+o-60+o}Q${ax+aw-o} ${tp+o} ${ax+aw-o} ${tp+rad}V${bot-o}Z`;
+g+=`<path d="${arch(0)}" fill="#fbbf24"/><path d="${arch(14)}" fill="#fff7e6"/><path d="${arch(30)}" fill="none" stroke="#e7b36a" stroke-width="3" stroke-dasharray="14 10"/>`;
+// hanging lanterns outside the arch top corners
+function lantern(x,y,len,c){return `<g><line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="#fbbf24" stroke-width="3"/><path d="M${x-22} ${y}h44l10 18h-64z" fill="#b45309"/><rect x="${x-26}" y="${y+18}" width="52" height="${len}" rx="14" fill="${c}"/><rect x="${x-14}" y="${y+30}" width="28" height="${len-24}" rx="8" fill="#fff3c4" opacity=".85"/><path d="M${x-32} ${y+18+len}h64l-10 16h-44z" fill="#b45309"/></g>`}
+if(!feed){g+=lantern(150,120,80,'#f59e0b')+lantern(930,90,90,'#f97316')}else{g+=lantern(90,40,60,'#f59e0b')+lantern(990,30,64,'#f97316')}
+// little plants at arch base
+for(const x of (feed?[200,330,750,880]:[180,290,790,900])){const b=bot-40;g+=`<g><path d="M${x} ${b}q-30 -60 -10 -110M${x} ${b}q30 -60 10 -110M${x} ${b}v-120" stroke="#15803d" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${b-125}" r="13" fill="#f43f5e"/><circle cx="${x-12}" cy="${b-112}" r="9" fill="#fb7185"/><circle cx="${x+12}" cy="${b-112}" r="9" fill="#fb7185"/></g>`}
+s.innerHTML=g;
+// position text in arch
+if(feed){w.style.top='370px';br.style.bottom='22px'}else{w.style.top='470px';br.style.top='1490px'}
+</script></body></html>
