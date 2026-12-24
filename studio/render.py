@@ -10,9 +10,11 @@ for pk,fam in [('baloo-da-2','Baloo Da 2'),('hind-siliguri','Hind Siliguri'),('n
       ur={'bengali':'U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC','arabic':'U+0600-06FF,U+200C-200E,U+25CC,U+FB50-FDFF,U+FE70-FEFC','latin':'U+0000-00FF,U+2013-2014'}[sub]
       ff+=f"@font-face{{font-family:'{fam}';font-weight:700;src:url(data:font/woff2;base64,{base64.b64encode(open(p,'rb').read()).decode()});unicode-range:{ur}}}"
 js=(open(root+'/land.js').read() if n.startswith('yt') else '')+open(root+'/lib.js').read()+open(f'{root}/{n}.js').read()
+toon=n.startswith('tt_toon')
+if toon: js=open(root+'/node_modules/three/build/three.min.js').read().replace('</script','<\\/script')+'\n;'+open(root+'/lib.js').read()+open(root+'/kit_toon.js').read()+open(f'{root}/{n}.js').read()
 html=f'<style>{ff}*{{margin:0}}</style><canvas id=c width={W} height={H}></canvas><script>{js}</script>'
 with sync_playwright() as p:
-  b=p.chromium.launch();pg=b.new_page(viewport={'width':W,'height':H});pg.on('pageerror',lambda e:print('ERR',e));pg.set_content(html)
+  b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'] if toon else []);pg=b.new_page(viewport={'width':W,'height':H});pg.on('pageerror',lambda e:print('ERR',e));pg.set_content(html)
   pg.evaluate("async()=>{for(const f of ['Baloo Da 2','Hind Siliguri','Noto Serif Bengali'])await document.fonts.load(`700 40px '${f}'`,'ক A1');await document.fonts.load(`700 40px Amiri`,'ع')}")
   fr=lambda t:base64.b64decode(pg.evaluate("t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;draw(t);return cv.toDataURL('image/jpeg',.92).slice(23)}",t))
   if mode=='still':

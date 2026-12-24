@@ -1,7 +1,7 @@
 # How to make a video
 Three formats. `fb.js`, `tt.js`, `yt.js` are finished examples; copy their structure, not their content.
 - Facebook: Islamic, 1080x1920, 35-85 s. Nature sound only, no musical instruments.
-- TikTok: Islamic and Islamic motivational videos only, 1080x1920, 62-90 s, 2-3 a day, with calm original music (see "TikTok cinematic style" below). (Changed 2026-12-23 at Riaz's request; before that nature sound only.)
+- TikTok: 3D cartoon Islamic stories, 1080x1920, 61-90 s, 2 a day, Bangla narration with calm original music, posted automatically (see "TikTok 3D cartoon stories" below). (Changed 2026-12-25 at Riaz's request.)
 - YouTube: history or how-things-work explainer, 1920x1080, 1.5-3 min, "what / why / how" structure. Own look and name.
 
 1. Topic: read topics.md and pick something new. Verify every fact with at least two reliable web sources. Drop disputed facts.
@@ -19,7 +19,7 @@ Artwork must fill the whole frame, edge to edge, in every scene. Never leave a b
 Check every finished video at 6 or more moments: `ffmpeg -ss T -i FILE -t 1 -vf cropdetect=limit=24:round=2:reset=1 -f null -` must report the full frame size (for example crop=1080:1920:0:0). If not, fix the scene and render again.
 The first frame must already show the opening text clearly, because it becomes the cover.
 
-## TikTok cinematic style (from 2026-12-23, Riaz wants the videos to look beautiful)
+## TikTok cinematic style (NOT used now, replaced 2026-12-25; from 2026-12-23, Riaz wants the videos to look beautiful)
 - Standard to match: `tt_sabr.js` (picture) and `snd_sabr.py` (music), result `videos/2026-12-23_tiktok_sabr_cinematic.mp4`. No flat cartoon icons, bubbles or emoji-style art on TikTok any more.
 - One rich living world per video with depth: textured clouds, layered hills with mist, reflections, warm light, slow camera moves, soft dissolves, and a change over the video that carries the message (storm to dawn, desert to oasis, seed to tree, dark street to lit window).
 - New world and palette every time. Reuse the techniques (fbmTex, world, water strips, light motes, capC), not the same mosque-by-a-lake picture. Never two mosque scenes in a row.
@@ -28,8 +28,21 @@ The first frame must already show the opening text clearly, because it becomes t
 - Music: composed in code like snd_sabr.py (warm pad, sparse soft piano, no drums, no beat), new chords and melody each video, clearly under the voice. Never download or copy music, nasheeds or sounds. Mix about -14 LUFS.
 - Scholars: use the idea of one point from a published talk, in our own words and with our own voice, and name the scholar with the label "আলোচনা অবলম্বনে, আমাদের ভাষায়". Never copy or clone a scholar's voice, use their recording, photo or face, or invent a quote. Own recordings may be used only when Riaz supplies the file and says the scholar or channel gave permission.
 
-## TikTok with a scholar's sound (from 2026-12-23, Riaz's choice, now the normal way)
+## TikTok with a scholar's sound (NOT used now, replaced 2026-12-25; from 2026-12-23)
 - Pick the TikTok sound first (a public tiktok.com video or sound page of a scholar's talk), then make a SILENT cinematic video (no voice, no music, no audio track) on the same subject. Riaz adds the sound himself in the TikTok app with "Use this sound" / Add sound, and the caption credits the scholar and the account.
 - Never download the sound or put it in the file. We cannot hear TikTok sounds: judge only by the title and caption, and tell Riaz to listen first.
 - On-screen text is a verified verse or sahih hadith plus short lines of our own. Never show words as the scholar's own words.
 - Render silent: join the parts with -c copy and -an.
+
+## TikTok 3D cartoon stories (from 2026-12-25, Riaz's choice, now the normal way)
+Riaz sent a screen recording of another page's 3D cartoon reel and asked for this type of video, 2 a day, with calm copyright-free music. Same genre, our own work: never re-upload, trace or copy another page's video, characters, wording, sound or logo.
+- Standard to match: `kit_toon.js` (people, trees, huts, props, sky, captions), `tt_toon_kanta.js` (scenes), `snd_toon.py` (music), result `videos/2026-12-25_tiktok_kantar_dal.mp4`. File names must start with `tt_toon_`; render.py then loads three.js and the kit.
+- Story: hook (0-4 s, big text in the first frame) -> a short story from a sahih hadith or Quran with ordinary unnamed people -> hadith or verse card -> the same lesson in today's Bangladesh -> question for comments. 5 to 8 different shots; change shot every 4-8 s.
+- NEVER show a prophet, angel, Companion, Allah, or a named religious person as a character, not even from behind, and give them no speech bubble. Never show Hell, Paradise, the Day of Judgement or the unseen as a real place; use light, sky and symbols. Do not add details, speech or feelings that the hadith does not state. If a story cannot be told within these rules, choose another.
+- Good sources: ordinary people in sahih hadith (honest trader, the man who gave time to debtors, the woman or man kind to animals, planting a tree, the neighbour), or everyday situations illustrating one hadith or verse (parents, prayer, anger, truth, greeting, sharing food).
+- People: person({...}) with new clothes, colours, beard, cap, age each video; pose(c,t,{x,z,ry,w,wa,bend,crouch,armL,armR,look,mood}). Women modestly dressed with a headscarf (add to the kit when needed). Extend the kit with new props and places (river boat, field, market, school, mosque from outside, rain, night lamps); new location, light and palette every video.
+- Captions: capsT, Baloo Da 2 white with dark outline, key words yellow with *stars*. Default y=1395; pass y about 250-380 when the bottom of the shot holds an important object. Nothing important below y=1600 or right of x=940.
+- Voice: as in step 3 above, speed 0.88. INS adds pauses for action and must be identical in the scene file and in snd_toon.py. Total 61-90 s.
+- Music: snd_toon.py, composed in code, new chords, melody and seed each video, quiet under the voice, no drums. Never download music or sounds.
+- Check stills from every shot (people inside the frame, hands on the object, text not covering the action), then render as in step 8.
+- Posting: Metricool blogId 9000043, isAigc true.
