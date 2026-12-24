@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#c4b5fd,#f5d0fe 40%,#fbcfe8 62%,#bbf7d0);position:relative;font-family:HSB,HSL;color:#3b0764}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:70px;right:70px;text-align:center;background:#fffbeb;border:8px solid #7e22ce;border-radius:60px 60px 30px 30px;padding:40px 40px 44px;box-shadow:0 0 0 10px #fde68a,0 22px 40px rgba(60,0,90,.3)}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#fff;background:#16a34a;border-radius:40px;padding:8px 48px 0}
+.q{font-family:BD,BDL,HSL;font-size:78px;line-height:1.38;margin:30px 0 28px;color:#3b0764}
+.q em{font-style:normal;color:#db2777}
+.o{display:flex;align-items:center;gap:26px;background:#f3e8ff;border-left:14px solid #a855f7;border-radius:24px;font-size:60px;height:122px;width:840px;margin:0 auto 22px;padding-left:20px;text-align:left}
+.o b{font-family:BD;color:#fff;background:#7e22ce;border-radius:50%;width:88px;height:88px;line-height:108px;font-size:54px;text-align:center;flex:none}
+.o span{padding-top:12px}
+.cta{display:inline-block;font-size:54px;margin-top:14px;color:#3b0764;background:#fde047;border:4px solid #7e22ce;border-radius:40px;padding:10px 40px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#15803d;border:5px solid #fef9c3;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .wrap{padding:28px 36px 30px}
+.feed .tag{font-size:46px;padding:6px 40px 0}
+.feed .q{font-size:62px;margin:18px 0 18px}.feed .o{height:102px;font-size:54px;margin-bottom:14px}.feed .o b{width:74px;height:74px;line-height:92px;font-size:46px}
+.feed .cta{margin-top:6px;font-size:46px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q" id="q"></div>
+<div class="o"><b>ক</b><span>সূরা আল-বাকারা</span></div><div class="o"><b>খ</b><span>সূরা ইয়াসিন</span></div><div class="o"><b>গ</b><span>সূরা আল-কাওসার</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s'),q=document.getElementById('q');
+if(feed){document.body.classList.add('feed');w.style.top='150px';br.style.bottom='34px';q.innerHTML='পবিত্র কুরআনের <em>সবচেয়ে ছোট</em><br>সূরা কোনটি?'}else{q.innerHTML='পবিত্র কুরআনের<br><em>সবচেয়ে ছোট</em> সূরা<br>কোনটি?';w.style.top='330px';br.style.top='1470px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// soft sun & butterflies-like dots
+g+=`<circle cx="150" cy="${feed?80:170}" r="${feed?60:100}" fill="#fff7ed" opacity=".85"/>`;
+for(let i=0;i<14;i++){const x=(i*173)%1080,y=(i*97)%(feed?120:260)+20;g+=`<circle cx="${x}" cy="${y}" r="${6+i%3*3}" fill="#fff" opacity=".6"/>`}
+// hills
+const b=H;g+=`<path d="M0 ${b-230} C300 ${b-320} 700 ${b-180} 1080 ${b-280} V${b} H0Z" fill="#86efac"/><path d="M0 ${b-120} C350 ${b-200} 650 ${b-80} 1080 ${b-160} V${b} H0Z" fill="#22c55e"/>`;
+// tulips
+const cols=['#ec4899','#f97316','#a855f7','#facc15','#ef4444'];
+const tulip=(x,y,c,k)=>`<path d="M${x} ${y} V${y-90*k}" stroke="#15803d" stroke-width="${8*k}"/><path d="M${x} ${y-40*k} q${-30*k} ${-10*k} ${-36*k} ${-40*k}" stroke="#15803d" stroke-width="${7*k}" fill="none"/><path d="M${x-26*k} ${y-90*k} q0 ${-50*k} ${12*k} ${-60*k} l${14*k} ${22*k} l${14*k} ${-22*k} q${12*k} ${10*k} ${12*k} ${60*k} q${-26*k} ${22*k} ${-52*k} 0Z" fill="${c}"/>`;
+for(let i=0;i<12;i++){const x=40+i*92,y=b-30-(i%2)*40;g+=tulip(x,y,cols[i%5],feed?.7:1)}
+s.innerHTML=g;
+</script></body></html>
