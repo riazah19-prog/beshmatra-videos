@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#0f1f4a,#24407a 30%,#5f86bf 58%,#bcd6ee 80%,#eef6fc);position:relative;font-family:HSB}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:84px;right:84px;background:rgba(255,255,255,.96);border-radius:40px 40px 40px 40px;border:9px solid #24407a;box-shadow:0 0 0 10px #bcd6ee,0 26px 50px rgba(10,20,50,.45);text-align:center;color:#1b2440;padding:54px 50px 52px}
+.tag{display:inline-block;font-family:BD;font-size:48px;color:#fff;background:#c0263a;border-radius:16px;padding:12px 40px 0;transform:rotate(-2deg)}
+.ar{font-family:AM;font-size:60px;white-space:nowrap;line-height:1.7;color:#24407a;direction:rtl;margin:30px 0 0}
+.q{font-family:NSB;font-size:68px;line-height:1.7;margin:22px 0 38px}
+.q em{font-style:normal;color:#c0263a}
+.ref{display:inline-block;font-family:HSB;font-size:44px;color:#fff;background:#24407a;border-radius:30px;padding:10px 36px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#fff;background:#c0263a;border:6px solid #fff;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .card{padding:36px 46px 38px}
+.feed .tag{font-size:42px;padding:8px 34px 0}
+.feed .ar{font-size:60px;margin-top:18px}
+.feed .q{font-size:64px;margin:12px 0 26px}.feed .ref{font-size:40px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="card" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا</div>
+<div class="q">হে ঈমানদারগণ!<br>তোমরা আল্লাহকে<br><em>বেশি বেশি স্মরণ কর।</em></div>
+<div class="ref">সূরা আল-আহযাব ৩৩:৪১</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed)document.body.classList.add('feed');
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// stars
+for(let i=0;i<40;i++){const x=(i*211)%1080,y=(i*53)%(H*0.35)+10;g+=`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff" opacity=".7"/>`}
+// crescent
+const my=feed?110:190;g+=`<circle cx="190" cy="${my}" r="80" fill="#fdf3c8"/><circle cx="225" cy="${my-18}" r="72" fill="#16295a"/>`;
+// snowflakes
+for(let i=0;i<34;i++){const x=(i*157+40)%1080,y=(i*89)%(H*0.85)+20,r=5+(i%4)*2;g+=`<g transform="translate(${x} ${y})" stroke="#fff" stroke-width="3" opacity=".75" stroke-linecap="round"><line x1="-${r}" y1="0" x2="${r}" y2="0"/><line x1="0" y1="-${r}" x2="0" y2="${r}"/><line x1="-${r*.7}" y1="-${r*.7}" x2="${r*.7}" y2="${r*.7}"/><line x1="-${r*.7}" y1="${r*.7}" x2="${r*.7}" y2="-${r*.7}"/></g>`}
+// snowy hills
+const hz=H*0.8;
+g+=`<path d="M0 ${hz}Q300 ${hz-150} 600 ${hz-50}T1080 ${hz-110}V${H}H0Z" fill="#dbe9f6"/>`;
+g+=`<path d="M0 ${hz+90}Q320 ${hz-10} 660 ${hz+70}T1080 ${hz+40}V${H}H0Z" fill="#ffffff"/>`;
+// pines with snow
+for(const [x,y,sc] of [[80,hz+30,1.2],[190,hz+5,.85],[900,hz-20,1.05],[1015,hz+30,1.3]]){
+ g+=`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-8" y="0" width="16" height="36" fill="#3b2a1e"/><path d="M0 -160L-55 -70H-32L-72 0H72L32 -70H55Z" fill="#1f4a3a"/><path d="M0 -160L-28 -114Q0 -104 28 -114Z" fill="#fff"/><path d="M-45 -70Q0 -58 45 -70L32 -70Z" fill="#fff" opacity=".9"/></g>`}
+// small house with lit window
+if(feed)g+=`<g transform="translate(${feed?470:480} ${feed?hz-30:hz+130})"><rect x="0" y="0" width="120" height="80" fill="#8a3b2c"/><path d="M-14 4L60 -50L134 4Z" fill="#fff"/><rect x="22" y="22" width="30" height="28" fill="#ffd66b"/><rect x="72" y="30" width="28" height="50" fill="#4a2018"/></g>`;
+s.innerHTML=g;
+if(feed){w.style.top='150px';br.style.bottom='34px'}else{w.style.top='420px';br.style.top='1470px'}
+</script></body></html>
