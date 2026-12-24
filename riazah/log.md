@@ -31,3 +31,4 @@
 - 2026-12-24 | Dhaka e-rickshaw fares: min Tk20, first km Tk30, Tk15/km after; registration from 15 Jan | ঢাকায় ই-রিকশার ভাড়া ঠিক করল সরকার, সর্বনিম্ন ২০ টাকা | The Daily Star, Prothom Alo, Kaler Kantho | scheduled 16:00 BD
 - 2026-12-24 | BB special loans for RMG factories to pay 2 months' wages, paid direct to workers, 18-month repayment | শ্রমিকের দুই মাসের মজুরি দিতে কারখানাকে বিশেষ ঋণ | TBS, The Daily Star, Daily Sun | scheduled 19:00 BD
 - 2026-12-24 | World Bank approves $378m: One Health $218m, DSTAR $160m, IDA 25-yr loans | স্বাস্থ্য-ডিজিটালে বিশ্বব্যাংকের ৩৭৮ মিলিয়ন ডলার | The Daily Star, TBS, Dhaka Tribune | scheduled 21:30 BD
+  - 2026-12-24 FB photo ids: 122156959959160894 (10:00), 122156960007160894 (13:00), 122156960061160894 (16:00), 122156960109160894 (19:00), 122156960181160894 (21:30)
