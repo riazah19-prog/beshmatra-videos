@@ -26,3 +26,8 @@
 - 2026-12-23 | BGB fires 3 rounds at drone over Darshana border, patrols increased | দর্শনা সীমান্তে ড্রোন দেখে তিন রাউন্ড গুলি বিজিবির | Prothom Alo, Dhaka Tribune, The Daily Star, TBS | scheduled 19:00 BD
 - 2026-12-23 | India MEA: Hasina needs Bangladesh travel document to return; extradition a legal matter | হাসিনাকে ট্রাভেল ডকুমেন্ট নিতে হবে বাংলাদেশ থেকে: ভারত | The Daily Star, TBS, Daily Sun | scheduled 21:30 BD
   - 2026-12-23 FB photo ids: 122156844285160894 (10:00), 122156844387160894 (13:00), 122156844471160894 (16:00), 122156844561160894 (19:00), 122156844651160894 (21:30)
+- 2026-12-24 | Bangladesh Bank cuts policy rate 9.5% to 9%, effective 3 Jan; SLF 11% to 10% | নীতি সুদহার কমিয়ে ৯% করল বাংলাদেশ ব্যাংক | The Daily Star, bdnews24, TBS | scheduled 10:00 BD
+- 2026-12-24 | PM at DSCSC: no compromise on national security, friendship with all but strength needed for peace | জাতীয় নিরাপত্তার প্রশ্নে আপস নয়: প্রধানমন্ত্রী | bdnews24, Channel i, Kaler Kantho | scheduled 13:00 BD
+- 2026-12-24 | Dhaka e-rickshaw fares: min Tk20, first km Tk30, Tk15/km after; registration from 15 Jan | ঢাকায় ই-রিকশার ভাড়া ঠিক করল সরকার, সর্বনিম্ন ২০ টাকা | The Daily Star, Prothom Alo, Kaler Kantho | scheduled 16:00 BD
+- 2026-12-24 | BB special loans for RMG factories to pay 2 months' wages, paid direct to workers, 18-month repayment | শ্রমিকের দুই মাসের মজুরি দিতে কারখানাকে বিশেষ ঋণ | TBS, The Daily Star, Daily Sun | scheduled 19:00 BD
+- 2026-12-24 | World Bank approves $378m: One Health $218m, DSTAR $160m, IDA 25-yr loans | স্বাস্থ্য-ডিজিটালে বিশ্বব্যাংকের ৩৭৮ মিলিয়ন ডলার | The Daily Star, TBS, Dhaka Tribune | scheduled 21:30 BD
