@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#1e1b4b,#312e81 30%,#4c1d95 55%,#7c2d12 85%,#c2410c);position:relative;font-family:HSB,HSL;color:#1e1b4b}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:70px;right:70px;text-align:center;background:#fffbeb;border:8px solid #f59e0b;border-radius:44px;padding:60px 40px 44px;box-shadow:16px 16px 0 #4c1d95,0 24px 40px rgba(0,0,0,.35)}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#fffbeb;background:#4338ca;border:4px solid #f59e0b;border-radius:40px;padding:8px 48px 0}
+.q{font-family:BD,BDL,HSL;font-size:70px;line-height:1.38;margin:30px 0 28px;color:#1e1b4b}
+.q em{font-style:normal;color:#c2410c}
+.o{display:flex;align-items:center;gap:26px;background:#fef3c7;border:4px solid #fbbf24;border-left:18px solid #4338ca;border-radius:24px;font-size:60px;height:122px;width:840px;margin:0 auto 18px;padding-left:16px;text-align:left}
+.o b{font-family:BD;color:#fff;background:#c2410c;border-radius:20px;width:88px;height:88px;line-height:108px;font-size:54px;text-align:center;flex:none}
+.o span{padding-top:12px}
+.cta{display:inline-block;font-size:54px;margin-top:14px;color:#fff;background:#7c3aed;border-radius:40px;padding:10px 40px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#1e1b4b;background:#fbbf24;border:5px solid #fffbeb;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.feed .wrap{padding:40px 36px 30px}
+.feed .tag{font-size:46px;padding:6px 40px 0}
+.feed .q{font-size:60px;margin:18px 0 18px}.feed .o{height:100px;font-size:52px;margin-bottom:14px}.feed .o b{width:72px;height:72px;line-height:90px;font-size:44px}
+.feed .cta{margin-top:6px;font-size:46px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q" id="q"></div>
+<div class="o"><b>ক</b><span>হযরত নূহ (আ.)</span></div><div class="o"><b>খ</b><span>হযরত ইবরাহীম (আ.)</span></div><div class="o"><b>গ</b><span>হযরত ইউসুফ (আ.)</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s'),q=document.getElementById('q');
+if(feed){document.body.classList.add('feed');w.style.top='150px';br.style.bottom='30px';q.innerHTML='কুরআনে আল্লাহ কোন নবীকে<br><em>‘ঘনিষ্ঠ বন্ধু’</em> রূপে গ্রহণ করেছেন?'}else{q.innerHTML='কুরআনে আল্লাহ<br>কোন নবীকে<br><em>‘ঘনিষ্ঠ বন্ধু’</em> রূপে<br>গ্রহণ করেছেন?';w.style.top='250px';br.style.top='1490px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// stars
+let r=7;for(let i=0;i<70;i++){r=(r*9301+49297)%233280;const x=r/233280*1080;r=(r*9301+49297)%233280;const y=r/233280*H*0.6;g+=`<circle cx="${x}" cy="${y}" r="${i%5?2.5:4.5}" fill="#fef3c7" opacity=".8"/>`}
+// gold 8-point star rosettes in corners
+for(const [x,y] of [[90,80],[990,80]]){g+=`<g transform="translate(${x} ${y})" fill="#f59e0b" opacity=".85"><rect x="-34" y="-34" width="68" height="68"/><rect x="-34" y="-34" width="68" height="68" transform="rotate(45)"/><circle r="18" fill="#1e1b4b"/></g>`}
+// mountains and glowing horizon
+g+=`<ellipse cx="540" cy="${H-120}" rx="700" ry="160" fill="#fb923c" opacity=".35"/>`;
+g+=`<path d="M0 ${H-250} L180 ${H-380} L320 ${H-260} L520 ${H-420} L720 ${H-270} L880 ${H-360} L1080 ${H-240} V${H} H0Z" fill="#3b0764" opacity=".9"/>`;
+g+=`<path d="M0 ${H-130} C300 ${H-200} 700 ${H-90} 1080 ${H-170} V${H} H0Z" fill="#1e1b4b"/>`;
+s.innerHTML=g;
+</script></body></html>
