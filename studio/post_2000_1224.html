@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#1d4f55,#3f7f73 28%,#9fbf8f 55%,#f1d9a8 78%,#f7e9cc);position:relative;font-family:HSB}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:80px;right:80px;background:#fffaf0;border-radius:44px;border:9px solid #b4532a;box-shadow:14px 16px 0 #1d4f55,0 30px 50px rgba(20,30,20,.35);text-align:center;color:#2a2018;padding:60px 46px 56px}
+.tag{display:inline-block;font-family:BD;font-size:48px;color:#fffaf0;background:#1d4f55;border-radius:40px;padding:12px 44px 0}
+.lead{font-family:HSB;font-size:46px;color:#7a5a3a;margin:34px 0 0}
+.q{font-family:NSB;font-size:76px;line-height:1.65;margin:14px 0 40px}
+.q em{font-style:normal;color:#b4532a}
+.ref{display:inline-block;font-family:HSB;font-size:44px;color:#2a2018;background:#f1c45a;border:4px solid #b4532a;border-radius:30px;padding:10px 36px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#f7e9cc;background:#1d4f55;border:6px solid #f1c45a;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .card{padding:42px 44px 44px}
+.feed .tag{font-size:42px;padding:8px 36px 0}
+.feed .lead{font-size:42px;margin-top:24px}
+.feed .q{font-size:70px;margin:8px 0 30px}.feed .ref{font-size:40px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="card" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="lead">সে তার সঙ্গীকে বলছিল,</div>
+<div class="q">‘চিন্তা করো না,<br><em>আল্লাহ আমাদের<br>সঙ্গে আছেন</em>’।</div>
+<div class="ref">সূরা আত-তাওবা ৯:৪০ (অংশ)</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed)document.body.classList.add('feed');
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+for(let i=0;i<30;i++){const x=(i*233+30)%1080,y=(i*47)%(H*0.22)+12;g+=`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#fff" opacity=".6"/>`}
+const sy=feed?120:200;g+=`<circle cx="880" cy="${sy}" r="70" fill="#fbe7a6" opacity=".95"/><circle cx="880" cy="${sy}" r="105" fill="#fbe7a6" opacity=".18"/>`;
+// birds
+for(const [x,y] of [[160,sy+40],[230,sy+10],[300,sy+55]])g+=`<path d="M${x-22} ${y}q11 -12 22 0q11 -12 22 0" stroke="#173d42" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+const hz=H*0.78;
+g+=`<path d="M0 ${hz}L140 ${hz-180}L260 ${hz-90}L400 ${hz-260}L560 ${hz-70}L700 ${hz-200}L860 ${hz-60}L980 ${hz-170}L1080 ${hz-100}V${H}H0Z" fill="#c9784a"/>`;
+g+=`<path d="M400 ${hz-260}L440 ${hz-150}L470 ${hz-190}L560 ${hz-70}Z" fill="#a85a34" opacity=".7"/>`;
+g+=`<path d="M0 ${hz+80}Q260 ${hz-40} 520 ${hz+50}T1080 ${hz+20}V${H}H0Z" fill="#9a4a2a"/>`;
+// cave
+g+=`<path d="M${feed?690:820} ${hz+60}q50 -110 110 0z" fill="#3a1d12"/>`;
+// cactus-free shrubs
+for(const [x,y] of [[90,hz+70],[300,hz+40],[960,hz+50]])g+=`<g transform="translate(${x} ${y})"><circle r="26" fill="#3f6b4a"/><circle cx="26" cy="8" r="20" fill="#4f7d58"/><circle cx="-24" cy="10" r="18" fill="#335a3d"/></g>`;
+// zigzag strip bottom
+let z='';for(let x=0;x<=1080;x+=60)z+=`L${x} ${H-40}L${x+30} ${H-70}`;g+=`<path d="M0 ${H}V${H-40}${z}L1080 ${H}Z" fill="#f1c45a" opacity=".85"/>`;
+s.innerHTML=g;
+if(feed){w.style.top='140px';br.style.bottom='90px'}else{w.style.top='430px';br.style.top='1460px'}
+</script></body></html>
