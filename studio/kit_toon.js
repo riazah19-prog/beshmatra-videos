@@ -41,6 +41,7 @@ function person(o){const u=G(SC);u.scale.setScalar(o.s||1);const sk=o.skin||'#c9
   for(const k of[-1,1])M(cap3(.012,.05),'#241610',hd,k*.205,.115,.262,{r:[0,k*.5,-k*1.0],sh:0})}
  const tears=[-1,1].map(k=>{const m=M(sph(.026,12,10),new THREE.MeshBasicMaterial({color:'#7fd0ff'}),hd,k*.135,-.05,.325,{s:[.8,1.35,.6],sh:0});m.visible=false;return m});
  if(o.cap){M(new THREE.LatheGeometry(smooth([[.352,0],[.35,.1],[.318,.19],[.2,.245],[.01,.262]],20),32),mat(o.cap,{side:THREE.DoubleSide}),hd,0,.145,-.02,{r:[-.1,0,0],ink:.011});M(new THREE.TorusGeometry(.352,.017,8,40),o.capTrim||'#d9b45a',hd,0,.165,-.022,{r:[P/2-.1,0,0],sh:0})}
+ if(o.turban){for(let i=0;i<4;i++)M(new THREE.TorusGeometry(.33-i*.035,.075,10,32),i%2?o.turban:mix(o.turban,'#000000',.08),hd,0,.2+i*.065,-.03,{r:[P/2-.12,0,i*.6],ink:.011});M(sph(.27,20,12),o.turban,hd,0,.34,-.04,{s:[1,.55,1],ink:.011})}
  if(o.scarf){M(new THREE.TorusGeometry(.17,.055,10,24),o.scarf,to,0,.79,0,{r:[P/2,0,0],ink:.01});M(cap3(.055,.34),o.scarf,to,.13,.52,.235,{r:[-.14,0,.06],ink:.01})}
  return{u,hp,to,hd,legs,arms,eyes,brows,smile,oh,flat,tears,o,seed:(o.s||1)*7+(o.kid?3:0)}}
 // pose everything each frame. q: x,z,ry, w(walk phase),wa(walk amount), bend, armL/armR [x,z,elbow], look[x,y], mood 0 smile 1 surprise 2 worried, hy,hx head turn/tilt, crouch
@@ -98,3 +99,24 @@ function capsT(t,C,y=1395){let i=-1;C.forEach((c,j)=>{if(t>=c[0]-.06)i=j});const
 function iris(t,cuts,col='#2a1408'){for(const c of cuts){const k=1-Math.abs(t-c)/.28;if(k>0)A(k*k*(3-2*k),()=>bg(col))}}
 const shot=(px,py,pz,lx,ly,lz,fov=42)=>{CAM.position.set(px,py,pz);CAM.lookAt(lx,ly,lz);if(CAM.fov!=fov){CAM.fov=fov;CAM.updateProjectionMatrix()}};
 const light=(x,y,z,tx_,tz,c,i,hs,hg,hi,fog,n=18,f=105)=>{SUN.position.set(tx_+x,y,tz+z);SUN.target.position.set(tx_,0,tz);SUN.color.set(c);SUN.intensity=i;HEMI.color.set(hs);HEMI.groundColor.set(hg);HEMI.intensity=hi;SC.fog.color.set(fog).convertSRGBToLinear();SC.fog.near=n;SC.fog.far=f};
+
+// ---- added 2026-12-25 (tt_toon_rin): turban (person o.turban), flat-roof house, sea + sand, log, coins, scroll, sack, saw, phone, pier, crate, handPos
+function handPos(c,i){c.u.updateMatrixWorld(true);return c.arms[i].f.localToWorld(new THREE.Vector3(0,-.3,0))}
+function house2(p,x,z,ry,c={}){const u=G(p);u.position.set(x,0,z);u.rotation.y=ry;const wl=c.wall||'#e6c896',w=c.w||3,h=c.h||2.2,d=c.d||2.6,tr=mix(wl,'#6b4a2a',.25);
+ M(new THREE.BoxGeometry(w,h,d),wl,u,0,h/2,0,{ink:.025});M(new THREE.BoxGeometry(w+.2,.18,d+.2),tr,u,0,h+.09,0,{ink:.02});for(const k of[-1,1]){M(new THREE.BoxGeometry(w+.2,.32,.14),tr,u,0,h+.32,k*(d/2+.03),{ink:.012});M(new THREE.BoxGeometry(.14,.32,d+.2),tr,u,k*(w/2+.03),h+.32,0,{ink:.012})}
+ const ar=new THREE.Shape();ar.moveTo(-.38,0);ar.lineTo(-.38,.9);ar.absarc(0,.9,.38,P,0,true);ar.lineTo(.38,0);ar.closePath();M(new THREE.ExtrudeGeometry(ar,{depth:.06,bevelEnabled:false}),c.door||'#3f6f8f',u,-w*.18,0,d/2,{ink:.012});
+ M(new THREE.BoxGeometry(.55,.55,.06),'#3a2a1a',u,w*.24,h*.6,d/2+.01,{ink:.012});M(new THREE.BoxGeometry(.7,.08,.16),tr,u,w*.24,h*.6-.32,d/2+.05);for(let i=0;i<4;i++)M(cyl(.05,.05,.5,6),tr,u,-w/2+.25+i*.12,h-.05,d/2+.12,{r:[P/2,0,0],sh:0});return u}
+const waveH=(x,z,t,a=1)=>a*cl((-z-2)/5)*(.12*Math.sin(x*.7+t*1.3)+.09*Math.sin(z*.9-t*1.7+x*.3)+.05*Math.sin((x+z)*1.9+t*2.4));
+function sea(p,c='#2f8fc6',sand='#ecd29c'){const u=G(p);const ge=new THREE.PlaneGeometry(110,90,110,90);ge.rotateX(-P/2);const m=M(ge,mat(c),u,0,-.12,-47,{sh:0});m.castShadow=false;const b=Float32Array.from(ge.attributes.position.array);
+ const sd=new THREE.PlaneGeometry(110,46,60,30);sd.rotateX(-P/2);const q=sd.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),z=q.getZ(i)+19;q.setY(i,.05*Math.sin(x*.6+z*.4)+.03*Math.sin(x*1.7)-(z<-1?(-1-z)*.12:0))}sd.computeVertexNormals();M(sd,mat(sand),u,0,0,19,{sh:0});
+ const fo=M(new THREE.BoxGeometry(110,.03,.5),new THREE.MeshBasicMaterial({color:'#f4fbff',transparent:true,opacity:.85}),u,0,-.07,-2.6,{sh:0});
+ u.wave=(t,a=1)=>{const q=ge.attributes.position;for(let i=0;i<q.count;i++)q.setY(i,waveH(b[i*3],b[i*3+2]-47,t,a));q.needsUpdate=true;ge.computeVertexNormals();fo.position.z=-2.7+Math.sin(t*1.1)*.35;fo.material.opacity=.55+.3*Math.sin(t*1.1+1)};u.sea=m;return u}
+function logW(p,half=0){const u=G(p),l=half?.75:1.5;M(cyl(.22,.24,l,16),'#8a5a32',u,0,0,0,{r:[0,0,P/2],ink:.015});for(const k of[-1,1])M(cyl(.2,.2,.02,16),'#e8c08a',u,k*(l/2+.005),0,0,{r:[0,0,P/2],sh:0});for(let i=0;i<(half?2:5);i++)M(new THREE.TorusGeometry(.235,.012,6,16,P*.7),'#6b4224',u,-l/2+.2+i*.27,0,0,{r:[0,P/2,i*1.3],sh:0});
+ if(!half){u.plug=M(new THREE.BoxGeometry(.36,.06,.17),'#b9874e',u,0,.22,0,{ink:.01});u.hole=M(new THREE.BoxGeometry(.34,.02,.15),new THREE.MeshBasicMaterial({color:'#2a160a'}),u,0,.235,0,{sh:0})}return u}
+function coins(p,n,seed){const r=R(seed);return[...Array(n)].map(()=>{const m=M(cyl(.075,.075,.02,18),'#f2c230',p,0,0,0,{ink:.006});m.userData.v=[r(),r(),r(),r()];return m})}
+function scroll(p){const u=G(p);M(cyl(.05,.05,.34,12),'#f6ecd0',u,0,0,0,{r:[0,0,P/2],ink:.008});M(new THREE.TorusGeometry(.053,.012,6,14),'#b8322a',u,0,0,0,{r:[0,P/2,0],sh:0});return u}
+function sack(p,c='#c9a46a'){const u=G(p);M(sph(.22,18,14),c,u,0,0,0,{s:[1,.95,.9],ink:.01});M(cyl(.06,.09,.1,10),c,u,0,.21,0,{ink:.008});M(new THREE.TorusGeometry(.065,.016,6,14),'#7a3b22',u,0,.2,0,{r:[P/2,0,0],sh:0});return u}
+function saw(p){const u=G(p);M(new THREE.BoxGeometry(.9,.16,.012),'#c8d0d8',u,0,0,0,{ink:.006});M(new THREE.BoxGeometry(.2,.14,.06),'#7a4527',u,-.52,.03,0,{ink:.008});return u}
+function phone(p){const u=G(p);M(new THREE.BoxGeometry(.16,.015,.3),'#1f2430',u,0,0,0,{ink:.006});const sc=M(new THREE.BoxGeometry(.14,.012,.27),new THREE.MeshBasicMaterial({color:'#7fd6ff'}),u,0,.006,0,{sh:0});u.scr=sc;return u}
+function pier(p,x,z,len=7){const u=G(p);u.position.set(x,0,z);for(let i=0;i<len*2;i++)M(new THREE.BoxGeometry(1.5,.08,.42),i%2?'#9a6a3c':'#8a5d33',u,0,.32,-i*.5,{ink:.01});for(let i=0;i<=len;i++)for(const k of[-1,1])M(cyl(.07,.08,1.4,8),'#6b4424',u,k*.72,-.1,-i,{ink:.01});return u}
+function crate(p,x,z,s=1,c='#b98a52'){const u=G(p);u.position.set(x,0,z);u.scale.setScalar(s);M(new THREE.BoxGeometry(.6,.5,.5),c,u,0,.25,0,{ink:.012});for(const y of[.1,.4])M(new THREE.BoxGeometry(.62,.06,.52),mix(c,'#5a3a1a',.3),u,0,y,0);return u}
