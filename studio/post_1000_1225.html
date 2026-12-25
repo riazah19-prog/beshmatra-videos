@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:HSL;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(170deg,#1e3a5f,#155e75 45%,#0f766e 75%,#65a30d);position:relative;font-family:HSB,HSL;color:#1e3a5f}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:absolute;left:70px;right:70px;text-align:center;background:#ffffff;border:8px solid #1e3a5f;border-radius:36px;padding:60px 40px 44px;box-shadow:-16px 16px 0 #facc15,0 24px 40px rgba(0,0,0,.35)}
+.tag{display:inline-block;font-family:BD;font-size:52px;color:#1e3a5f;background:#facc15;border:4px solid #1e3a5f;border-radius:16px;padding:8px 48px 0;transform:rotate(2deg)}
+.q{font-family:BD,BDL,HSL;font-size:72px;line-height:1.38;margin:30px 0 28px;color:#1e3a5f}
+.q em{font-style:normal;color:#0d9488}
+.o{display:flex;align-items:center;gap:26px;background:#ecfeff;border:4px solid #1e3a5f;border-radius:62px;font-size:60px;height:122px;width:840px;margin:0 auto 18px;padding-left:16px;text-align:left}
+.o b{font-family:BD;color:#1e3a5f;background:#facc15;border:4px solid #1e3a5f;border-radius:50%;width:90px;height:90px;line-height:104px;font-size:54px;text-align:center;flex:none}
+.o span{padding-top:12px}
+.cta{display:inline-block;font-size:54px;margin-top:14px;color:#fff;background:#e11d48;border-radius:40px;padding:10px 40px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:64px;line-height:1.35;color:#fff;background:#e11d48;border:5px solid #facc15;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.feed .wrap{padding:40px 36px 30px}
+.feed .tag{font-size:46px;padding:6px 40px 0}
+.feed .q{font-size:62px;margin:18px 0 18px}.feed .o{height:100px;font-size:52px;margin-bottom:14px}.feed .o b{width:74px;height:74px;line-height:88px;font-size:44px}
+.feed .cta{margin-top:6px;font-size:46px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="wrap" id="w"><div class="tag">ইসলামিক কুইজ</div>
+<div class="q" id="q"></div>
+<div class="o"><b>ক</b><span>হযরত হুদ (আ.)</span></div><div class="o"><b>খ</b><span>হযরত দাউদ (আ.)</span></div><div class="o"><b>গ</b><span>হযরত ইয়াহইয়া (আ.)</span></div>
+<div class="cta">কমেন্টে উত্তর লিখুন 👇</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s'),q=document.getElementById('q');
+if(feed){document.body.classList.add('feed');w.style.top='150px';br.style.bottom='30px';q.innerHTML='আল্লাহ কোন নবীর জন্য<br><em>লোহাকে নরম</em> করে দিয়েছিলেন?'}else{q.innerHTML='আল্লাহ<br>কোন নবীর জন্য<br><em>লোহাকে নরম</em><br>করে দিয়েছিলেন?';w.style.top='250px';br.style.top='1490px'}
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+// interlocking ring pattern (chain mail)
+for(let y=20;y<H*0.75;y+=56)for(let x=(y/56%2)*28;x<1110;x+=56)g+=`<circle cx="${x}" cy="${y}" r="26" fill="none" stroke="#a5f3fc" stroke-width="3" opacity=".12"/>`;
+// sun
+g+=`<circle cx="900" cy="140" r="80" fill="#fde68a" opacity=".9"/><circle cx="900" cy="140" r="120" fill="#fde68a" opacity=".15"/>`;
+// birds
+for(const [x,y,k] of [[150,110,1],[240,170,.8],[320,90,.7],[760,260,.8]])g+=`<path d="M${x-30*k} ${y} q${15*k} ${-18*k} ${30*k} 0 q${15*k} ${-18*k} ${30*k} 0" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>`;
+// mountains
+g+=`<path d="M0 ${H-300} L200 ${H-470} L360 ${H-330} L560 ${H-520} L760 ${H-340} L920 ${H-450} L1080 ${H-320} V${H} H0Z" fill="#134e4a"/>`;
+g+=`<path d="M560 ${H-520} L620 ${H-470} L590 ${H-460} L560 ${H-480} L530 ${H-455} L505 ${H-470}Z M200 ${H-470} L245 ${H-432} L200 ${H-440} L160 ${H-436}Z" fill="#f0fdfa" opacity=".85"/>`;
+g+=`<path d="M0 ${H-170} C300 ${H-260} 700 ${H-130} 1080 ${H-220} V${H} H0Z" fill="#4d7c0f"/>`;
+g+=`<path d="M0 ${H-80} C400 ${H-140} 700 ${H-50} 1080 ${H-110} V${H} H0Z" fill="#365314"/>`;
+s.innerHTML=g;
+</script></body></html>
