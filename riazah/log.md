@@ -37,3 +37,4 @@
 - 2026-12-25 | BAF signs G2G deal with China's CATIC for 20 J-10CE jets; value not officially disclosed | ২০টি যুদ্ধবিমান কিনতে চীনের সঙ্গে চুক্তি সই | The Daily Star, The Express Tribune, TRT World | scheduled 16:00 BD
 - 2026-12-25 | PM at BTV 62nd anniversary: BTV accountable to people, highlight people's problems | জনগণের কাছে জবাবদিহি করবে বিটিভি: প্রধানমন্ত্রী | The Daily Star, TBS, Dhaka Tribune | scheduled 19:00 BD
 - 2026-12-25 | Vitamin A Plus campaign 29 Dec, ~2.27 crore children 6-59 months, 8am-4pm | ২৯ ডিসেম্বর শিশুদের ভিটামিন এ প্লাস ক্যাম্পেইন | Dhaka Tribune, The Financial Express (BSS) | scheduled 21:30 BD
+  - 2026-12-25 FB photo ids: 122157062043160894 (10:00), 122157062091160894 (13:00), 122157062139160894 (16:00), 122157062187160894 (19:00), 122157062235160894 (21:30)
