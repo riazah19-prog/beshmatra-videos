@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NSB;src:url(node_modules/@fontsource/noto-serif-bengali/files/noto-serif-bengali-bengali-700-normal.woff2)}
+@font-face{font-family:HSB;src:url(node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:BD;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-bengali-800-normal.woff2)}
+@font-face{font-family:BDL;src:url(node_modules/@fontsource/baloo-da-2/files/baloo-da-2-latin-800-normal.woff2)}
+@font-face{font-family:AM;src:url(node_modules/@fontsource/amiri/files/amiri-arabic-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:linear-gradient(180deg,#ff9a5a,#ffb870 30%,#ffe0a3 52%,#fff2cf 60%);position:relative;font-family:HSB}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:72px;right:72px;background:#fffefa;border-radius:24px 90px 24px 90px;border:9px solid #1d3557;box-shadow:-16px 16px 0 #e8553e,0 22px 40px rgba(20,30,60,.35);text-align:center;color:#1d3557;padding:46px 46px 46px}
+.tag{display:inline-block;font-family:BD;font-size:46px;color:#1d3557;background:#ffc94d;border:5px solid #1d3557;border-radius:16px;padding:10px 40px 0}
+.ar{font-family:AM;font-size:62px;line-height:1.7;color:#0e6f73;direction:rtl;margin:30px 0 4px}
+.lead{font-family:HSB;font-size:48px;color:#5a6378;margin-top:8px}
+.q{font-family:NSB;font-size:68px;line-height:1.55;margin:10px 0 32px}
+.q em{font-style:normal;color:#d9452b}
+.ref{display:inline-block;font-family:HSB;font-size:44px;color:#fff;background:#0e6f73;border-radius:30px;padding:10px 36px 2px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);font-family:BDL;font-size:62px;line-height:1.35;color:#ffc94d;background:#1d3557;border:6px solid #ffc94d;border-radius:50px;padding:8px 56px 2px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.feed .card{padding:30px 44px 30px}
+.feed .tag{font-size:40px;padding:6px 34px 0}
+.feed .ar{font-size:52px;margin:16px 0 0}.feed .lead{font-size:42px;margin-top:0}
+.feed .q{font-size:58px;margin:4px 0 20px}.feed .ref{font-size:38px}
+</style></head><body>
+<svg class="bg" id="s"></svg>
+<div class="card" id="w"><div class="tag">আল-কুরআনের বাণী</div>
+<div class="ar">قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى</div>
+<div class="lead">মূসা বলল,</div>
+<div class="q">‘হে আমার <em>প্রতিপালক!</em><br>আমার জন্য আমার <em>বক্ষকে</em><br><em>প্রশস্ত</em> করে দাও’</div>
+<div class="ref">সূরা ত্বা-হা ২০:২৫</div></div>
+<div class="brand" id="br">Beshmatra</div>
+<script>
+const feed=location.hash=='#feed',H=feed?1350:1920,w=document.getElementById('w'),br=document.getElementById('br'),s=document.getElementById('s');
+if(feed)document.body.classList.add('feed');
+s.setAttribute('viewBox','0 0 1080 '+H);let g='';
+const hz=feed?H*0.74:H*0.66;
+// sun rays
+for(let i=0;i<14;i++){const a=Math.PI*(i/13);const x=540+Math.cos(a)*1400,y=hz-Math.sin(a)*1400;const a2=a+0.06;g+=`<path d="M540 ${hz} L${x} ${y} L${540+Math.cos(a2)*1400} ${hz-Math.sin(a2)*1400}Z" fill="#fff6d8" opacity=".22"/>`}
+g+=`<circle cx="540" cy="${hz}" r="${feed?170:230}" fill="#fff4c4"/><circle cx="540" cy="${hz}" r="${feed?130:180}" fill="#ffe27a"/>`;
+// sea
+g+=`<rect x="0" y="${hz}" width="1080" height="${H-hz}" fill="#1b8a8f"/>`;
+g+=`<rect x="0" y="${hz+ (H-hz)*0.45}" width="1080" height="${H}" fill="#126d78"/>`;
+for(let r=0;r<9;r++){const y=hz+18+r*((H-hz)/9);for(let i=0;i<6;i++){const x=(i*190+r*67)%1080;g+=`<path d="M${x} ${y} q25 -14 50 0 q25 -14 50 0" stroke="#bfeef0" stroke-width="5" fill="none" opacity=".7"/>`}}
+// sun reflection
+for(let i=0;i<6;i++){const y=hz+10+i*22,wd=200-i*28;g+=`<rect x="${540-wd/2}" y="${y}" width="${wd}" height="8" rx="4" fill="#ffe27a" opacity=".8"/>`}
+// sailboat
+const bx=feed?820:800,by=hz+(feed?60:110);
+g+=`<path d="M${bx-80} ${by} L${bx+80} ${by} L${bx+55} ${by+34} L${bx-55} ${by+34}Z" fill="#7a3e1d"/>`;
+g+=`<path d="M${bx} ${by-6} L${bx} ${by-150} L${bx+70} ${by-10}Z" fill="#fffefa"/><path d="M${bx-6} ${by-6} L${bx-6} ${by-120} L${bx-60} ${by-10}Z" fill="#e8553e"/>`;
+// gulls
+for(let i=0;i<5;i++){const x=110+i*80,y=(feed?50:150)+(i%2?24:0);g+=`<path d="M${x} ${y} q16 -16 32 0 q16 -16 32 0" stroke="#7a3e1d" stroke-width="5" fill="none"/>`}
+s.innerHTML=g;
+if(feed){w.style.top='110px';br.style.bottom='28px'}else{w.style.top='320px';br.style.top='1480px'}
+</script></body></html>
